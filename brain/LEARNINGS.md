@@ -36,7 +36,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set, rather than chasing overall mention volume.
 - Audit key pages to deliver the direct answer in the opening 1-2 sentences, since AI-cited pages more often answer the question immediately.
 - Build an evidence library (case studies, integration docs, outcome data, proof points) on decision pages so AI-driven visibility converts to trust, not just inclusion on a list.
-- Mine first-party query sources (support tickets, call transcripts, chat logs, Reddit threads/complaints) to surface exact phrasing that earns citations, and run gap-analysis against competitor citations.
+- Before expanding prompt-tracking coverage, define 'competency questions' per priority topic — what question matters and what counts as a correct answer — to ground vendor/tool evaluation.
 
 ## AI Content Parity / Shadow Web Risk
 
@@ -53,11 +53,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## AI Crawler Access
 
-- Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list.
-- Run a server log analysis to confirm which AI crawlers (GPTBot, ClaudeBot, PerplexityBot) actually hit key templates and whether pages render correctly for them.
+- Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list, and incorporate newly-documented bots like Pageburst into that classification.
+- Run a server log analysis to confirm which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Pageburst, etc.) actually hit key templates and whether pages render correctly for them.
 - Audit key templates for server-side rendering or static HTML fallbacks since ChatGPT, Claude, and Perplexity still largely fail to render JavaScript.
 - Before or during any CDN migration, verify Googlebot isn't being throttled/blocked and origin servers can absorb crawl-rate spikes per Google's CDN guidance.
-- Separate crawling-access decisions (robots.txt) from AI-training-use decisions — robots.txt only governs crawling, not downstream content use.
+- Separate crawling-access decisions (robots.txt) from AI-training-use decisions — robots.txt only governs crawling, not downstream content use, and note some bots like Pageburst ignore robots.txt entirely.
 
 ## AI Diagnostic Reliability
 
@@ -71,7 +71,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## AI Overviews
 
-- Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries — focus on outcomes (visits/conversions), not rank.
+- Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries — focus on outcomes (visits/conversions), not rank, especially as sustained CTR losses (~24%) are now confirmed over multi-month windows, not just transient dips.
 - Re-audit commercial query AIOs regularly given AIO coverage now exceeding 80% of searches — prioritize reviews, pricing, and comparison page types.
 - Monitor for ads appearing inside AI Overviews/AI Mode on commercial queries and reassess citation strategy if that expands to rental/PM queries.
 - Track AI Mode UI instability (tab removal/re-addition, model-version label changes, temporary-thread tests) as signals of continued SERP volatility, not durable feature bets.
@@ -83,7 +83,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Confirm AI-generated content disclosure labeling is applied correctly on ads served into newly added regions (California, South Korea, Vietnam) alongside existing EU/India/New York requirements.
 - Review AI-generated 'review summaries' now appearing directly in Google Search ads for accuracy against actual brand reviews; flag inaccuracies via support.
 - Review the new Invalid Traffic Overview Card and updated Conversion Lift setup documentation before trusting Google Ads automation recommendations.
-- Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research.
+- Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research; set expectations that ChatGPT Ads reporting remains aggregate-only with no prompt-level data.
 
 ## AI Search Attribution
 
@@ -232,7 +232,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Review all GBP post and listing content against the updated advertising/solicitation prohibited-content policy to avoid suspension risk.
 - Audit GBP listings for auto-added and manually-addable Facebook Messenger links, ensure they route to active, monitored pages, and confirm expanded Google Maps messaging (iOS/Android) is also actively monitored.
 - Review access to and quality of auto-replies in the expanding GBP AI-powered messaging feature before enabling broadly.
-- Prepare EIN and privacy policy documentation in advance for any GBP listing updates, given Google's newly observed verification requests.
+- Spot-check local pack listings for the current 'No reviews' display bug (reviews exist but don't show in-pack) and report affected listings to Google rather than altering review strategy.
 
 ## Local Service Ads Lead Reporting
 
