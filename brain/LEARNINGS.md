@@ -36,7 +36,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set, rather than chasing overall mention volume.
 - Audit key pages to deliver the direct answer in the opening 1-2 sentences, since AI-cited pages more often answer the question immediately.
 - Build an evidence library (case studies, integration docs, outcome data, proof points) on decision pages so AI-driven visibility converts to trust, not just inclusion on a list.
-- Before expanding prompt-tracking coverage, define 'competency questions' per priority topic — what question matters and what counts as a correct answer — to ground vendor/tool evaluation.
+- Mine support/call transcripts for recurring customer questions to find missing content, then measure post-publish whether those pages get cited by AI systems.
 
 ## AI Content Parity / Shadow Web Risk
 
@@ -73,17 +73,17 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 - Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries — focus on outcomes (visits/conversions), not rank, especially as sustained CTR losses (~24%) are now confirmed over multi-month windows, not just transient dips.
 - Re-audit commercial query AIOs regularly given AIO coverage now exceeding 80% of searches — prioritize reviews, pricing, and comparison page types.
-- Monitor for ads appearing inside AI Overviews/AI Mode on commercial queries and reassess citation strategy if that expands to rental/PM queries.
-- Track AI Mode UI instability (tab removal/re-addition, model-version label changes, temporary-thread tests) as signals of continued SERP volatility, not durable feature bets.
+- Monitor ads blending further into AI Overviews/AI Mode/Copilot (Bing and Google) on commercial queries and reassess citation strategy if that expands to rental/PM queries.
+- Track AI Mode UI instability (new multi-image upload, follow-up buttons, tab/model changes) as signals of continued SERP volatility, not durable feature bets.
 - Factor Bing's AI-answers on/off toggle and new Web Mode tab into AI-visibility reporting, since some Bing/ChatGPT traffic will see traditional organic results instead.
 
-## AI Paid Media Compliance
+## AI Paid Media Compliance & Attribution
 
 - Audit default AI automation settings in Google/Meta/OpenAI ad accounts for compliance risk given fair housing/financial-services ad regulations relevant to rental and property management advertising.
 - Confirm AI-generated content disclosure labeling is applied correctly on ads served into newly added regions (California, South Korea, Vietnam) alongside existing EU/India/New York requirements.
 - Review AI-generated 'review summaries' now appearing directly in Google Search ads for accuracy against actual brand reviews; flag inaccuracies via support.
-- Review the new Invalid Traffic Overview Card and updated Conversion Lift setup documentation before trusting Google Ads automation recommendations.
-- Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research; set expectations that ChatGPT Ads reporting remains aggregate-only with no prompt-level data.
+- Apply the IAB's evidence-based attribution framework (four-step test) before crediting AI-assistant-claimed conversions in Google Ads reporting.
+- Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research.
 
 ## AI Search Attribution
 
@@ -154,11 +154,12 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Identify SPA/dashboard-style sections on brand sites that use client-side route changes without full page loads.
 - Monitor CrUX experimental soft navigation metrics for these sections ahead of expected Search Console integration.
 
-## Custom 404 Pages
+## Custom 404 Pages & Error Code Strategy
 
 - Audit brand 404 pages for helpful navigation, search functionality, and links to popular/related content rather than default server-generated pages.
+- Use 410 responses (not 404) for URLs you deliberately want crawled less frequently going forward; both codes de-index the same way, but 410 signals permanence.
 - Treat 404 page UX as a conversion/retention lever, not an SEO ranking concern, since Google confirms 404s aren't a ranking threat.
-- Note Google can temporarily keep important URLs indexed despite a brief 4xx response — don't rush emergency fixes for transient errors on key pages, just confirm quick resolution.
+- Review the updated Search Central troubleshooting/sitemaps docs for current guidance on when a 404 actually warrants a fix vs. being left alone.
 
 ## Enterprise SEO Process Silos
 
@@ -176,11 +177,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## Google Algorithm Update
 
-- Check GSC Performance and Manual Actions reports across all brand properties for the November 2026 core update (rolling since Nov 10) against the Nov 8-9 volatility window.
-- Discount third-party rank-tracker volatility readings during this update window; validate movement with first-party GSC data.
+- Check GSC Performance and Manual Actions reports across all brand properties following the completed November 2026 core update, and set a watch window for the preannounced December 2026 core update once it goes live.
+- Discount third-party rank-tracker volatility readings during update windows; validate movement with first-party GSC data.
 - Audit syndicated, partner, affiliate, and UGC content for compliance as Google's spam-enforcement scope expands to new UGC-adjacent platforms/tools.
 - Confirm whether any brand property has a site reputation abuse manual action and check GSC notices for region-specific (EEA) impact changes.
-- Only attribute ranking drops to a spam update or volatility event if policy-violating practices or confirmed lasting loss are present.
+- Reference Google's new consolidated Search Ranking Hub documentation when auditing ranking factors or briefing stakeholders.
 
 ## Google Indexing API
 
@@ -313,7 +314,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 - Review internal technical SEO audit workflows for prioritization and follow-through gaps, not just checklist/tooling coverage.
 - Assign clear ownership and remediation SLAs for recurring audit findings across brand sites, and audit for silo/scale failure patterns common in multi-brand/enterprise setups.
-- Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments.
+- Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments, and benchmark test design against large-scale enterprise testing lessons (e.g., SearchPilot's findings).
 
 ## UGC Fresh Data Program
 
