@@ -25,18 +25,18 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## AI Agent SEO Tooling (MCP / Claude Code)
 
-- Pilot MCP-based/agentic SEO tools (including Semrush MCP for competitor keyword/page/backlink analysis) and Claude Code workflows on one brand site to automate detection and fixing of schema mismatches, stale links, and content briefs.
+- Pilot MCP-based/agentic SEO tools (including Semrush MCP and general MCP-server setups) to unify rank, GSC, and AI-citation data queries into one plain-English interface, cutting manual export/spreadsheet joins.
 - Split audit work into deterministic automated checks, a local LLM for explanation, and human judgment for final calls rather than full automation.
 - Test low-stakes, high-volume tasks against local/on-device models to cut API costs before defaulting to frontier-model tooling.
-- Evaluate agentic workflow tooling against manual process time savings before broad adoption.
+- Pilot on one brand site before scaling across the portfolio, and evaluate against manual process time savings before broad adoption.
 
 ## AI Citations
 
-- Reframe KPIs around appearing more often over time, not holding a permanent citation — citation volatility is normal and shifts with model updates.
-- Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set, rather than chasing overall mention volume.
-- Audit key pages to deliver the direct answer in the opening 1-2 sentences, since AI-cited pages more often answer the question immediately.
+- Reframe KPIs around appearing more often over time, not holding a permanent citation — citation volatility is normal and shifts with model/UI updates (e.g., AI Overviews external-link rates swinging between 15% and 70%).
+- Audit top-ranking pages to check whether AI engines quote the brand or a competitor on the same query, and restructure with direct-answer openings and clearly scoped claims to win the citation.
+- Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set.
 - Build an evidence library (case studies, integration docs, outcome data, proof points) on decision pages so AI-driven visibility converts to trust, not just inclusion on a list.
-- Mine support/call transcripts for recurring customer questions to find missing content, then measure post-publish whether those pages get cited by AI systems.
+- Mine support/call transcripts for recurring customer questions to find missing content, then measure post-publish whether those pages get cited.
 
 ## AI Content Parity / Shadow Web Risk
 
@@ -53,11 +53,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## AI Crawler Access
 
-- Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list, and incorporate newly-documented bots like Pageburst into that classification.
-- Run a server log analysis to confirm which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Pageburst, etc.) actually hit key templates and whether pages render correctly for them.
+- Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list.
+- Run a server log analysis to confirm which AI crawlers actually hit key templates and whether pages render correctly for them.
 - Audit key templates for server-side rendering or static HTML fallbacks since ChatGPT, Claude, and Perplexity still largely fail to render JavaScript.
-- Before or during any CDN migration, verify Googlebot isn't being throttled/blocked and origin servers can absorb crawl-rate spikes per Google's CDN guidance.
-- Separate crawling-access decisions (robots.txt) from AI-training-use decisions — robots.txt only governs crawling, not downstream content use, and note some bots like Pageburst ignore robots.txt entirely.
+- Before or during any CDN migration, verify Googlebot isn't being throttled/blocked and origin servers can absorb crawl-rate spikes.
+- Separate crawling-access decisions (robots.txt) from AI-training-use decisions — robots.txt only governs crawling, not downstream content use.
 
 ## AI Diagnostic Reliability
 
@@ -71,11 +71,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## AI Overviews
 
-- Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries — focus on outcomes (visits/conversions), not rank, especially as sustained CTR losses (~24%) are now confirmed over multi-month windows, not just transient dips.
+- Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries — focus on outcomes (visits/conversions), not rank, especially with confirmed sustained CTR losses over multi-month windows.
 - Re-audit commercial query AIOs regularly given AIO coverage now exceeding 80% of searches — prioritize reviews, pricing, and comparison page types.
-- Monitor ads blending further into AI Overviews/AI Mode/Copilot (Bing and Google) on commercial queries and reassess citation strategy if that expands to rental/PM queries.
-- Track AI Mode UI instability (new multi-image upload, follow-up buttons, tab/model changes) as signals of continued SERP volatility, not durable feature bets.
-- Factor Bing's AI-answers on/off toggle and new Web Mode tab into AI-visibility reporting, since some Bing/ChatGPT traffic will see traditional organic results instead.
+- Treat AI Overviews external-link rates as volatile (recently swung from 70% back to 15%) — track trend over quarters, not single snapshots, before changing citation strategy.
+- Monitor ads blending further into AI Overviews/AI Mode/Copilot on commercial queries and reassess citation strategy if that expands to rental/PM queries.
+- Track AI Mode UI instability (new carousel 'Where to learn more' cards, multi-image upload, tab/model changes) as signals of continued SERP volatility, not durable feature bets.
 
 ## AI Paid Media Compliance & Attribution
 
@@ -83,15 +83,15 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Confirm AI-generated content disclosure labeling is applied correctly on ads served into newly added regions (California, South Korea, Vietnam) alongside existing EU/India/New York requirements.
 - Review AI-generated 'review summaries' now appearing directly in Google Search ads for accuracy against actual brand reviews; flag inaccuracies via support.
 - Apply the IAB's evidence-based attribution framework (four-step test) before crediting AI-assistant-claimed conversions in Google Ads reporting.
-- Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research.
+- Avoid frequent budget/targeting changes that reset Smart Bidding's continuous background learning per updated Performance Max guidance.
 
 ## AI Search Attribution
 
-- Pull 12-month GA4 LLM-referral traffic data per brand before allocating significant new budget to GEO/AEO tactics; AI assistants drive only a small, uneven share of organic decline.
+- Pull 12-month GA4 LLM-referral traffic data per brand before allocating significant new budget to GEO/AEO tactics; integrate the new native GA4 AI Overviews/AI Mode report and Search Console API AI-performance fields to avoid manual exports.
 - Update analytics referral rules to capture Gemini's UTM parameters and build fallback referrer-domain detection for ChatGPT traffic since OpenAI dropped UTM parameters.
 - Avoid treating Direct-traffic increases as proof of AI-driven visibility; apply bot-filtering and server-log cross-checks before attributing any Direct lift to AI assistants.
 - Stop relying on single-prompt AI visibility checks; require multi-run, multi-phrasing sampling before drawing citation-presence conclusions.
-- Add conversion-rate-by-source cuts to AI/GEO reporting — referral volume alone understates AI's influence on buying decisions.
+- Use real-world benchmarks (e.g., strong organic growth coexisting with fast-growing AI referral share) when framing AI's contribution in stakeholder reporting, rather than treating AI and organic as zero-sum.
 
 ## AI Search Strategy Diagnostics
 
@@ -103,12 +103,12 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 - Audit plan/pricing/product pages for plain-text answers to common transactional questions (cancellation, billing, trial terms, fees) rather than relying solely on structured data.
 - Benchmark brand pages against agent-readiness failure patterns and current best-practice guidance for AI shopping agent visibility.
-- Monitor Google's live Universal Cart Protocol direct-checkout rollout, Connected Apps Platform, and AI Mode sponsored-product blending tests for relevance to transactional rental/application flows.
+- Monitor Google's expanding Universal Commerce Protocol direct-checkout rollout (now including YouTube Ads) and AI Mode sponsored-product blending tests for relevance to transactional rental/application flows.
 - Prioritize owned-channel (direct site, app, email) booking/application paths as a hedge against Google-mediated transaction capture.
 
 ## AI Visibility Monitoring Tools
 
-- Pilot an AI-visibility dashboard that cross-references AI citation presence against actual Google click performance, and validate vendor scores against real customer behavior before trusting as a KPI.
+- Pilot an AI-visibility dashboard that cross-references AI citation presence against actual Google click performance, incorporating the new native GA4/Search Console API AI-performance data to validate vendor scores.
 - Benchmark AI rank-tracking vendors on cost-per-prompt and methodology before renewal/expansion, and audit prompt-tracking lists for narrowness/bias using varied phrasing and real user query patterns.
 - Use Bing Webmaster Tools' Topics Portfolio to find queries where competitors are cited but the brand isn't, and prioritize content fixes against that gap list.
 - Benchmark brand mention frequency in ChatGPT and other LLMs against direct category competitors to gauge relative AI share of voice.
@@ -125,6 +125,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 - Audit first-party audience/segment data quality feeding any AI-driven personalization, targeting, or agent-facing tools.
 - Treat audience/data hygiene as a prerequisite for AI visibility strategy, not just an ads/marketing concern.
+
+## Behavioral Data Analysis
+
+- Adopt a tiered behavioral diagnostic approach — basic GSC data, mid-tier tools (heatmaps, scroll depth, session replay), and advanced engagement metrics — to diagnose drop-off points across the full search journey.
+- Layer behavioral diagnostics onto existing GSC/analytics audits rather than relying on click/impression data alone to explain performance issues.
 
 ## Canonical Tag Hygiene
 
@@ -177,11 +182,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## Google Algorithm Update
 
-- Check GSC Performance and Manual Actions reports across all brand properties following the completed November 2026 core update, and set a watch window for the preannounced December 2026 core update once it goes live.
+- Check GSC Performance and Manual Actions reports across all brand properties given confirmed significant pre-core-update volatility following the completed December 2026 spam update (Dec 8-9); watch for official confirmation of the pre-announced December 2026 core update.
 - Discount third-party rank-tracker volatility readings during update windows; validate movement with first-party GSC data.
 - Audit syndicated, partner, affiliate, and UGC content for compliance as Google's spam-enforcement scope expands to new UGC-adjacent platforms/tools.
 - Confirm whether any brand property has a site reputation abuse manual action and check GSC notices for region-specific (EEA) impact changes.
-- Reference Google's new consolidated Search Ranking Hub documentation when auditing ranking factors or briefing stakeholders.
+- Reference Google's new consolidated Search Ranking Hub documentation and updated Quality Raters Guidelines (multipart query changes) when auditing ranking factors or briefing stakeholders.
 
 ## Google Indexing API
 
@@ -197,11 +202,11 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 ## GSC Reporting
 
-- Update automated Search Analytics API pulls/dashboards to use the newly added branded-query, web multimodal, and multi-country/device filters instead of manual UI exports.
+- Integrate the new Search Console API AI-performance data (back to May 18) and GA4's new AI Overviews/AI Mode report into dashboards, replacing manual UI exports and dedup'ing against standard click totals.
+- Update automated Search Analytics API pulls/dashboards to use the branded-query, web multimodal, and multi-country/device filters.
 - Audit any sudden click spikes for bot-traffic signatures before reporting them as organic performance gains; build a standard filtering method into monthly reporting.
 - Treat 'Crawled/Discovered — Currently Not Indexed' status as a quality signal and prioritize content improvements over technical resubmission.
-- Don't treat the Links report as a complete inventory — it's a sampled view (including spammy links); supplement with third-party backlink tools for toxic-link audits.
-- Don't over-react to 'Couldn't fetch' sitemap errors alone; verify via URL inspection/live test since the error may not reflect Google's actual fetch ability.
+- Don't treat the Links report as a complete inventory — it's a sampled view; supplement with third-party backlink tools for toxic-link audits.
 
 ## Helpful Content Guidelines — Main Content & Fake Authors
 
@@ -232,8 +237,8 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 - Use GBP post view counts (Search + Maps, 18-month lookback) to benchmark and optimize post content types, and increase posting cadence given Google Posts' higher placement in the local knowledge panel.
 - Review all GBP post and listing content against the updated advertising/solicitation prohibited-content policy to avoid suspension risk.
 - Audit GBP listings for auto-added and manually-addable Facebook Messenger links, ensure they route to active, monitored pages, and confirm expanded Google Maps messaging (iOS/Android) is also actively monitored.
-- Review access to and quality of auto-replies in the expanding GBP AI-powered messaging feature before enabling broadly.
-- Spot-check local pack listings for the current 'No reviews' display bug (reviews exist but don't show in-pack) and report affected listings to Google rather than altering review strategy.
+- Review access to and quality of auto-replies in the expanding GBP AI-powered messaging feature before enabling broadly, and claim/verify ChatGPT Business Hub profiles to report both platforms side by side.
+- Spot-check local pack listings for the current 'No reviews' display bug and report affected listings to Google rather than altering review strategy.
 
 ## Local Service Ads Lead Reporting
 
@@ -266,7 +271,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 ## Publisher Organic Traffic Decline
 
 - Prioritize investment in direct channels (email, app, community) to hedge against accelerating YoY organic search/Discover referral decline, and against Google's push to monetize AI Mode with more in-answer ads rather than restoring click volume.
-- Benchmark visibility trend against vertical-wide SaaS/publisher decline using multi-year, multi-market data; distinguish share decline from absolute volume decline and from AI-attributable loss before messaging stakeholders.
+- Benchmark visibility trend against vertical-wide SaaS/publisher decline using multi-year, multi-market data; a 2-year site-level study found 45% of sites losing search visits still grew total traffic, so distinguish search-channel decline from overall business health before messaging stakeholders.
 - Track revenue-per-visit alongside traffic metrics, per case studies showing traffic collapse can coincide with revenue growth when other channels and conversion quality improve.
 - Review content cadence and freshness mix against Discover's freshness-algorithm factors and prepare for further Discover volatility.
 - Monitor emerging AI publisher-licensing collectives (e.g., ILC/Yahoo Scout) as a potential supplemental monetization path for content used in AI answers.
@@ -314,7 +319,7 @@ Condensed action playbook. Revised each morning — bullets are updated in place
 
 - Review internal technical SEO audit workflows for prioritization and follow-through gaps, not just checklist/tooling coverage.
 - Assign clear ownership and remediation SLAs for recurring audit findings across brand sites, and audit for silo/scale failure patterns common in multi-brand/enterprise setups.
-- Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments, and benchmark test design against large-scale enterprise testing lessons (e.g., SearchPilot's findings).
+- Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments.
 
 ## UGC Fresh Data Program
 

@@ -7,7 +7,7 @@
       "action_items": [
         "Prioritize original content/data assets, content quality, and backlink acquisition over marginal technical fixes on already-healthy sites \u2014 these rank as top factors in expert surveys."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "accessibility-seo-overlap",
@@ -15,7 +15,7 @@
       "action_items": [
         "Run an accessibility audit (semantic HTML, alt text, heading structure, ARIA labels, keyboard navigation) on key page templates as a dual-purpose SEO/accessibility improvement."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "affiliate-brand-bidding-leakage",
@@ -25,7 +25,7 @@
         "Capture ad evidence and match violations to specific partner/affiliate accounts.",
         "Run this audit periodically given affiliate/comparison-site prevalence in the PM software niche."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-agent-resource-discovery-standards",
@@ -36,30 +36,30 @@
         "Review robots.txt and bot-detection logic for connector/cloud-browser-based personal AI agents that bypass traditional crawler user-agent patterns.",
         "Deprioritize llms.txt investment \u2014 a 300K-domain study found no measurable impact on AI visibility or citations."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "agentic-seo-tooling",
       "title": "AI Agent SEO Tooling (MCP / Claude Code)",
       "action_items": [
-        "Pilot MCP-based/agentic SEO tools (including Semrush MCP for competitor keyword/page/backlink analysis) and Claude Code workflows on one brand site to automate detection and fixing of schema mismatches, stale links, and content briefs.",
+        "Pilot MCP-based/agentic SEO tools (including Semrush MCP and general MCP-server setups) to unify rank, GSC, and AI-citation data queries into one plain-English interface, cutting manual export/spreadsheet joins.",
         "Split audit work into deterministic automated checks, a local LLM for explanation, and human judgment for final calls rather than full automation.",
         "Test low-stakes, high-volume tasks against local/on-device models to cut API costs before defaulting to frontier-model tooling.",
-        "Evaluate agentic workflow tooling against manual process time savings before broad adoption."
+        "Pilot on one brand site before scaling across the portfolio, and evaluate against manual process time savings before broad adoption."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-citation-behavior",
       "title": "AI Citations",
       "action_items": [
-        "Reframe KPIs around appearing more often over time, not holding a permanent citation \u2014 citation volatility is normal and shifts with model updates.",
-        "Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set, rather than chasing overall mention volume.",
-        "Audit key pages to deliver the direct answer in the opening 1-2 sentences, since AI-cited pages more often answer the question immediately.",
+        "Reframe KPIs around appearing more often over time, not holding a permanent citation \u2014 citation volatility is normal and shifts with model/UI updates (e.g., AI Overviews external-link rates swinging between 15% and 70%).",
+        "Audit top-ranking pages to check whether AI engines quote the brand or a competitor on the same query, and restructure with direct-answer openings and clearly scoped claims to win the citation.",
+        "Identify the small 'citation core' of sites AI platforms repeatedly cite per topic and prioritize authority-building to break into that set.",
         "Build an evidence library (case studies, integration docs, outcome data, proof points) on decision pages so AI-driven visibility converts to trust, not just inclusion on a list.",
-        "Mine support/call transcripts for recurring customer questions to find missing content, then measure post-publish whether those pages get cited by AI systems."
+        "Mine support/call transcripts for recurring customer questions to find missing content, then measure post-publish whether those pages get cited."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "shadow-web-ai-content-parity",
@@ -68,7 +68,7 @@
         "Audit any content served specifically to AI crawlers/feeds (llms.txt, hidden data feeds, AI-only pages) for factual parity with the public-facing site.",
         "Avoid cloaking-adjacent practices where AI systems see different claims/data than human visitors \u2014 treat as a long-term trust and policy risk, not just a technical shortcut."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-content-quality-control",
@@ -80,19 +80,19 @@
         "Pilot a structured content-refresh workflow (automated stale-page detection + LLM-drafted update + human approval) rather than ad hoc refreshes.",
         "Verify no author bios or bylines use fabricated/deceptive authorship information."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-crawler-traffic-measurement",
       "title": "AI Crawler Access",
       "action_items": [
-        "Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list, and incorporate newly-documented bots like Pageburst into that classification.",
-        "Run a server log analysis to confirm which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Pageburst, etc.) actually hit key templates and whether pages render correctly for them.",
+        "Build a deliberate bot policy that classifies crawlers by purpose (training vs. retrieval vs. agent/on-demand fetch) rather than applying a single copy-pasted block list.",
+        "Run a server log analysis to confirm which AI crawlers actually hit key templates and whether pages render correctly for them.",
         "Audit key templates for server-side rendering or static HTML fallbacks since ChatGPT, Claude, and Perplexity still largely fail to render JavaScript.",
-        "Before or during any CDN migration, verify Googlebot isn't being throttled/blocked and origin servers can absorb crawl-rate spikes per Google's CDN guidance.",
-        "Separate crawling-access decisions (robots.txt) from AI-training-use decisions \u2014 robots.txt only governs crawling, not downstream content use, and note some bots like Pageburst ignore robots.txt entirely."
+        "Before or during any CDN migration, verify Googlebot isn't being throttled/blocked and origin servers can absorb crawl-rate spikes.",
+        "Separate crawling-access decisions (robots.txt) from AI-training-use decisions \u2014 robots.txt only governs crawling, not downstream content use."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-diagnostic-reliability",
@@ -101,7 +101,7 @@
         "Treat AI-generated SEO root-cause diagnoses as hypotheses requiring human verification against GSC/analytics, not conclusions.",
         "Maintain an internal triage checklist (crawling, tracking, algorithm, manual action, migration/site-quality issues) so teams don't over-rely on confident-sounding but unverified AI answers."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-localization-quality",
@@ -110,19 +110,19 @@
         "Benchmark leading LLMs directly against human translators for any planned multilingual content expansion.",
         "Select translation workflow (model vs. human vs. hybrid) per content type based on task-specific performance rather than defaulting to human-only."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-search-visibility-and-serp-changes",
       "title": "AI Overviews",
       "action_items": [
-        "Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries \u2014 focus on outcomes (visits/conversions), not rank, especially as sustained CTR losses (~24%) are now confirmed over multi-month windows, not just transient dips.",
+        "Abandon rigid position (1-10) tracking on AIO/AI Mode-exposed queries \u2014 focus on outcomes (visits/conversions), not rank, especially with confirmed sustained CTR losses over multi-month windows.",
         "Re-audit commercial query AIOs regularly given AIO coverage now exceeding 80% of searches \u2014 prioritize reviews, pricing, and comparison page types.",
-        "Monitor ads blending further into AI Overviews/AI Mode/Copilot (Bing and Google) on commercial queries and reassess citation strategy if that expands to rental/PM queries.",
-        "Track AI Mode UI instability (new multi-image upload, follow-up buttons, tab/model changes) as signals of continued SERP volatility, not durable feature bets.",
-        "Factor Bing's AI-answers on/off toggle and new Web Mode tab into AI-visibility reporting, since some Bing/ChatGPT traffic will see traditional organic results instead."
+        "Treat AI Overviews external-link rates as volatile (recently swung from 70% back to 15%) \u2014 track trend over quarters, not single snapshots, before changing citation strategy.",
+        "Monitor ads blending further into AI Overviews/AI Mode/Copilot on commercial queries and reassess citation strategy if that expands to rental/PM queries.",
+        "Track AI Mode UI instability (new carousel 'Where to learn more' cards, multi-image upload, tab/model changes) as signals of continued SERP volatility, not durable feature bets."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-regulated-paid-media-compliance",
@@ -132,21 +132,21 @@
         "Confirm AI-generated content disclosure labeling is applied correctly on ads served into newly added regions (California, South Korea, Vietnam) alongside existing EU/India/New York requirements.",
         "Review AI-generated 'review summaries' now appearing directly in Google Search ads for accuracy against actual brand reviews; flag inaccuracies via support.",
         "Apply the IAB's evidence-based attribution framework (four-step test) before crediting AI-assistant-claimed conversions in Google Ads reporting.",
-        "Move beyond click-only PPC measurement by layering conversion tracking, impression signals, and business-record validation as buying journeys shift toward AI research."
+        "Avoid frequent budget/targeting changes that reset Smart Bidding's continuous background learning per updated Performance Max guidance."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-search-attribution",
       "title": "AI Search Attribution",
       "action_items": [
-        "Pull 12-month GA4 LLM-referral traffic data per brand before allocating significant new budget to GEO/AEO tactics; AI assistants drive only a small, uneven share of organic decline.",
+        "Pull 12-month GA4 LLM-referral traffic data per brand before allocating significant new budget to GEO/AEO tactics; integrate the new native GA4 AI Overviews/AI Mode report and Search Console API AI-performance fields to avoid manual exports.",
         "Update analytics referral rules to capture Gemini's UTM parameters and build fallback referrer-domain detection for ChatGPT traffic since OpenAI dropped UTM parameters.",
         "Avoid treating Direct-traffic increases as proof of AI-driven visibility; apply bot-filtering and server-log cross-checks before attributing any Direct lift to AI assistants.",
         "Stop relying on single-prompt AI visibility checks; require multi-run, multi-phrasing sampling before drawing citation-presence conclusions.",
-        "Add conversion-rate-by-source cuts to AI/GEO reporting \u2014 referral volume alone understates AI's influence on buying decisions."
+        "Use real-world benchmarks (e.g., strong organic growth coexisting with fast-growing AI referral share) when framing AI's contribution in stakeholder reporting, rather than treating AI and organic as zero-sum."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-search-strategy-diagnostic-layers",
@@ -156,7 +156,7 @@
         "Fix the weakest layer first \u2014 content rewrites won't help if AI systems can't reach the site or are citing wrong information.",
         "Benchmark maturity against a phased foundation-to-authority framework rather than defaulting to more content volume."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-shopping-agent-readiness",
@@ -164,22 +164,22 @@
       "action_items": [
         "Audit plan/pricing/product pages for plain-text answers to common transactional questions (cancellation, billing, trial terms, fees) rather than relying solely on structured data.",
         "Benchmark brand pages against agent-readiness failure patterns and current best-practice guidance for AI shopping agent visibility.",
-        "Monitor Google's live Universal Cart Protocol direct-checkout rollout, Connected Apps Platform, and AI Mode sponsored-product blending tests for relevance to transactional rental/application flows.",
+        "Monitor Google's expanding Universal Commerce Protocol direct-checkout rollout (now including YouTube Ads) and AI Mode sponsored-product blending tests for relevance to transactional rental/application flows.",
         "Prioritize owned-channel (direct site, app, email) booking/application paths as a hedge against Google-mediated transaction capture."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-visibility-monitoring-tools",
       "title": "AI Visibility Monitoring Tools",
       "action_items": [
-        "Pilot an AI-visibility dashboard that cross-references AI citation presence against actual Google click performance, and validate vendor scores against real customer behavior before trusting as a KPI.",
+        "Pilot an AI-visibility dashboard that cross-references AI citation presence against actual Google click performance, incorporating the new native GA4/Search Console API AI-performance data to validate vendor scores.",
         "Benchmark AI rank-tracking vendors on cost-per-prompt and methodology before renewal/expansion, and audit prompt-tracking lists for narrowness/bias using varied phrasing and real user query patterns.",
         "Use Bing Webmaster Tools' Topics Portfolio to find queries where competitors are cited but the brand isn't, and prioritize content fixes against that gap list.",
         "Benchmark brand mention frequency in ChatGPT and other LLMs against direct category competitors to gauge relative AI share of voice.",
         "Adopt inclusion/framing/endorsement qualitative measures alongside citation counts and rankings when reporting AI visibility to stakeholders."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ai-content-validation-workflow",
@@ -190,7 +190,7 @@
         "Test writing precise, unambiguous 'technical manual' style passages on key guide/help pages to improve LLM parsing and citation accuracy.",
         "Structure flagship content as modular, self-contained answer blocks that remain accurate and credible when excerpted out of context."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "audience-data-quality",
@@ -199,7 +199,16 @@
         "Audit first-party audience/segment data quality feeding any AI-driven personalization, targeting, or agent-facing tools.",
         "Treat audience/data hygiene as a prerequisite for AI visibility strategy, not just an ads/marketing concern."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
+    },
+    {
+      "id": "behavioral-data-diagnostics",
+      "title": "Behavioral Data Analysis",
+      "action_items": [
+        "Adopt a tiered behavioral diagnostic approach \u2014 basic GSC data, mid-tier tools (heatmaps, scroll depth, session replay), and advanced engagement metrics \u2014 to diagnose drop-off points across the full search journey.",
+        "Layer behavioral diagnostics onto existing GSC/analytics audits rather than relying on click/impression data alone to explain performance issues."
+      ],
+      "last_updated": "2026-12-12"
     },
     {
       "id": "technical-indexing-canonical-hygiene",
@@ -209,7 +218,7 @@
         "Review redirect implementations against Google's clarified guidance on how server-side redirects carry ranking signals and canonical consolidation.",
         "For any statically-generated site or section, confirm canonicals, sitemaps, redirects, and 404 handling are manually implemented since CMS plugin automation won't apply."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "content-distribution-system",
@@ -220,7 +229,7 @@
         "Review underperforming older content against this checklist to re-ignite distribution rather than only focusing on new launches.",
         "Extend outreach/monitoring to Reddit (including using Reddit Reviews-style signals to find recurring complaints/comparisons) given its growing role as a PR, community, and AI-citation source; evaluate standing up a branded subreddit as part of this strategy."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "content-format-value-listicles",
@@ -229,7 +238,7 @@
         "Audit existing comparison/listicle content for genuine reader utility (clear criteria, honest tradeoffs, real recommendations) rather than keyword-driven structure alone.",
         "Prioritize trust-building elements (methodology transparency, first-hand testing notes, evidence of real integrations/outcomes) on comparison pages targeted at commercial/buyer-intent queries."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "content-strategy-pillar-pages",
@@ -238,7 +247,7 @@
         "Audit top content hubs against pillar-page best practices (comprehensive hub page + internally linked cluster/spoke pages).",
         "Identify high-value topic areas lacking a clear pillar page and prioritize build-out to strengthen topical authority."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "core-web-vitals-soft-navigation",
@@ -247,7 +256,7 @@
         "Identify SPA/dashboard-style sections on brand sites that use client-side route changes without full page loads.",
         "Monitor CrUX experimental soft navigation metrics for these sections ahead of expected Search Console integration."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "custom-404-pages",
@@ -258,7 +267,7 @@
         "Treat 404 page UX as a conversion/retention lever, not an SEO ranking concern, since Google confirms 404s aren't a ranking threat.",
         "Review the updated Search Central troubleshooting/sitemaps docs for current guidance on when a 404 actually warrants a fix vs. being left alone."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "enterprise-seo-process-silos",
@@ -268,7 +277,7 @@
         "Standardize implementation checklists (schema, redirects, metadata) across brand properties so fixes on one site don't get missed on others.",
         "Build a scale-safe rollout process (templated changes, staged QA) before pushing SEO fixes across large or multi-brand site portfolios."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "feed-rendered-data-integrity",
@@ -280,19 +289,19 @@
         "Remove any date strings from Merchant Center promotion titles' redemption section to avoid disapproval under updated editorial requirements.",
         "Build contingency into feed-dependent workflows given recurring Merchant Center/Merchant API/Feeds outages and policy churn."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "google-ranking-volatility-tracking",
       "title": "Google Algorithm Update",
       "action_items": [
-        "Check GSC Performance and Manual Actions reports across all brand properties following the completed November 2026 core update, and set a watch window for the preannounced December 2026 core update once it goes live.",
+        "Check GSC Performance and Manual Actions reports across all brand properties given confirmed significant pre-core-update volatility following the completed December 2026 spam update (Dec 8-9); watch for official confirmation of the pre-announced December 2026 core update.",
         "Discount third-party rank-tracker volatility readings during update windows; validate movement with first-party GSC data.",
         "Audit syndicated, partner, affiliate, and UGC content for compliance as Google's spam-enforcement scope expands to new UGC-adjacent platforms/tools.",
         "Confirm whether any brand property has a site reputation abuse manual action and check GSC notices for region-specific (EEA) impact changes.",
-        "Reference Google's new consolidated Search Ranking Hub documentation when auditing ranking factors or briefing stakeholders."
+        "Reference Google's new consolidated Search Ranking Hub documentation and updated Quality Raters Guidelines (multipart query changes) when auditing ranking factors or briefing stakeholders."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "google-indexing-api-access-delays",
@@ -301,7 +310,7 @@
         "Re-review Google's recently updated Indexing API documentation (approval process, sitemap guidance, and quota details) before planning any dependent listing-freshness workflows.",
         "Do not build listing-freshness strategy dependent on timely or predictable Indexing API behavior given documentation churn and historical approval delays."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "google-search-profile-badges",
@@ -312,19 +321,19 @@
         "Delay heavier investment in desktop-specific Search Profile UX until the feature stabilizes.",
         "Pair with the lowered 10K-follower eligibility threshold to capture follow-based visibility as traffic patterns shift."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "search-console-reporting-reliability",
       "title": "GSC Reporting",
       "action_items": [
-        "Update automated Search Analytics API pulls/dashboards to use the newly added branded-query, web multimodal, and multi-country/device filters instead of manual UI exports.",
+        "Integrate the new Search Console API AI-performance data (back to May 18) and GA4's new AI Overviews/AI Mode report into dashboards, replacing manual UI exports and dedup'ing against standard click totals.",
+        "Update automated Search Analytics API pulls/dashboards to use the branded-query, web multimodal, and multi-country/device filters.",
         "Audit any sudden click spikes for bot-traffic signatures before reporting them as organic performance gains; build a standard filtering method into monthly reporting.",
         "Treat 'Crawled/Discovered \u2014 Currently Not Indexed' status as a quality signal and prioritize content improvements over technical resubmission.",
-        "Don't treat the Links report as a complete inventory \u2014 it's a sampled view (including spammy links); supplement with third-party backlink tools for toxic-link audits.",
-        "Don't over-react to 'Couldn't fetch' sitemap errors alone; verify via URL inspection/live test since the error may not reflect Google's actual fetch ability."
+        "Don't treat the Links report as a complete inventory \u2014 it's a sampled view; supplement with third-party backlink tools for toxic-link audits."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "helpful-content-main-content-authors",
@@ -334,7 +343,7 @@
         "Verify all published author bios/profiles are real, accurate, and not fabricated or templated placeholders.",
         "Tie this audit into existing E-E-A-T and author schema initiatives given increased scrutiny and expanded spam enforcement."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "hreflang-market-page-value",
@@ -344,7 +353,7 @@
         "Check GSC indexing status of hreflang-alternate URLs since Google may leave referenced market pages unindexed.",
         "Prioritize localized differentiation on market pages likely to surface in AI Mode/AI Overviews answers."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "image-format-compatibility",
@@ -353,7 +362,7 @@
         "Avoid switching primary listing/blog/hero images to JPEG XL \u2014 Google reconfirmed Images and Discover previews still don't support the format.",
         "Audit any already-adopted JPEG XL images for broken previews in Google Images/Discover and fall back to supported formats (JPEG, WebP, AVIF) where needed."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "large-site-indexing-aggregators",
@@ -364,7 +373,7 @@
         "Segment large-site page types by revenue contribution (not just traffic) to prioritize which thin pages to fix, merge, or cut.",
         "Confirm homepage and key hub pages carry sufficiently unique, substantive content to avoid aggregator-style indexing suppression."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "google-business-profile-updates",
@@ -373,10 +382,10 @@
         "Use GBP post view counts (Search + Maps, 18-month lookback) to benchmark and optimize post content types, and increase posting cadence given Google Posts' higher placement in the local knowledge panel.",
         "Review all GBP post and listing content against the updated advertising/solicitation prohibited-content policy to avoid suspension risk.",
         "Audit GBP listings for auto-added and manually-addable Facebook Messenger links, ensure they route to active, monitored pages, and confirm expanded Google Maps messaging (iOS/Android) is also actively monitored.",
-        "Review access to and quality of auto-replies in the expanding GBP AI-powered messaging feature before enabling broadly.",
-        "Spot-check local pack listings for the current 'No reviews' display bug (reviews exist but don't show in-pack) and report affected listings to Google rather than altering review strategy."
+        "Review access to and quality of auto-replies in the expanding GBP AI-powered messaging feature before enabling broadly, and claim/verify ChatGPT Business Hub profiles to report both platforms side by side.",
+        "Spot-check local pack listings for the current 'No reviews' display bug and report affected listings to Google rather than altering review strategy."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "local-service-ads-reporting",
@@ -387,7 +396,7 @@
         "Update LSA creative/profile checklists now that Featured Professionals badges are being removed and headshots are optional with no serving impact.",
         "Audit campaign reporting for ad-unit misattribution given advertiser confusion distinguishing Local Service Ads from other local ad formats."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "multimodal-image-seo",
@@ -396,7 +405,7 @@
         "Audit key listing/blog images for crawlability, descriptive alt text, structured data, and accessible file formats.",
         "Spot-check Google Images/multimodal visibility via GSC for image-heavy page templates and fix technical blockers limiting inclusion."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "pdf-seo-aeo",
@@ -406,7 +415,7 @@
         "Verify links and images inside key PDFs are being processed/indexed correctly via URL inspection.",
         "Consider republishing high-value PDF guides as HTML pages to improve AI Mode/AEO citation potential and ranking flexibility."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "platform-visibility-reporting-expansion",
@@ -415,7 +424,7 @@
         "Evaluate whether brand presence on social discovery platforms (including Reddit) should be tracked alongside traditional organic visibility metrics.",
         "Review Search Console's platform property options as they expand to include non-website properties."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "product-page-copy-value-in-ai-era",
@@ -424,19 +433,19 @@
         "Audit pricing/feature pages to ensure differentiator messaging exists in prose, not just schema/feed data, so AI shopping agents don't default to generic summaries.",
         "Verify policy/FAQ content (cancellation, billing, trial terms) is plainly readable in page text, since real-world agent testing shows agents fail transactional questions even on 'agent-ready' stores."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "publisher-organic-traffic-decline",
       "title": "Publisher Organic Traffic Decline",
       "action_items": [
         "Prioritize investment in direct channels (email, app, community) to hedge against accelerating YoY organic search/Discover referral decline, and against Google's push to monetize AI Mode with more in-answer ads rather than restoring click volume.",
-        "Benchmark visibility trend against vertical-wide SaaS/publisher decline using multi-year, multi-market data; distinguish share decline from absolute volume decline and from AI-attributable loss before messaging stakeholders.",
+        "Benchmark visibility trend against vertical-wide SaaS/publisher decline using multi-year, multi-market data; a 2-year site-level study found 45% of sites losing search visits still grew total traffic, so distinguish search-channel decline from overall business health before messaging stakeholders.",
         "Track revenue-per-visit alongside traffic metrics, per case studies showing traffic collapse can coincide with revenue growth when other channels and conversion quality improve.",
         "Review content cadence and freshness mix against Discover's freshness-algorithm factors and prepare for further Discover volatility.",
         "Monitor emerging AI publisher-licensing collectives (e.g., ILC/Yahoo Scout) as a potential supplemental monetization path for content used in AI answers."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "rank-tracking-reliability",
@@ -447,7 +456,7 @@
         "Build contingency/redundancy into visibility reporting workflows rather than relying on a single rank-tracking vendor.",
         "Shift core reporting toward brand visibility, AI citations, and revenue metrics given confirmed rank-tracking outages exposed single-metric reporting risk."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "reddit-brand-communities",
@@ -457,7 +466,7 @@
         "Use Reddit's product/complaint summary tools to identify recurring issues and competitor comparisons, verifying against source comments before acting.",
         "Coordinate any subreddit strategy with existing Reddit monitoring/outreach workflows under the content distribution program."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "referral-spam-link-toxicity",
@@ -466,7 +475,7 @@
         "Audit backlink profiles for toxic referring domains across all brand properties on a recurring basis, not just at migration/recovery time, using third-party tools since GSC's Links report is sampled and incomplete.",
         "Cross-check GA4 referral traffic for spam/ghost referrer domains and filter them from reporting to avoid skewed channel analysis."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "schema-ai-visibility-mistakes",
@@ -475,7 +484,7 @@
         "Audit schema across key templates for completeness and content-match accuracy (not just validator pass/fail), since mismatches actively hurt AI visibility.",
         "Prioritize fixing missing/outdated/mismatched structured data on pages targeted for AEO/AI citation."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "schema-review-snippets",
@@ -484,7 +493,7 @@
         "Check whether any health/safety-adjacent brand content falls into categories where Google may be suppressing review rich snippets despite valid markup.",
         "Avoid over-investing in review schema for affected content verticals until Google clarifies scope of the change."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "structured-data-video-schema",
@@ -494,7 +503,7 @@
         "Coordinate with Search Profile badge rollout for named authors/creators across video and article content.",
         "Review emerging AI-search-specific video optimization guidance for applicability to schema and on-page video content strategy."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "static-site-seo-gaps",
@@ -503,7 +512,7 @@
         "Audit any static-site-generator-based brand property or microsite for manually-required canonicals, sitemaps, redirects, metadata, schema, and 404 handling that CMS plugins normally automate.",
         "Weigh Astro-style islands architecture for any new lightweight/microsite builds where CWV performance is a priority."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "technical-seo-process-discipline",
@@ -511,9 +520,9 @@
       "action_items": [
         "Review internal technical SEO audit workflows for prioritization and follow-through gaps, not just checklist/tooling coverage.",
         "Assign clear ownership and remediation SLAs for recurring audit findings across brand sites, and audit for silo/scale failure patterns common in multi-brand/enterprise setups.",
-        "Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments, and benchmark test design against large-scale enterprise testing lessons (e.g., SearchPilot's findings)."
+        "Apply scientific-method discipline (clear hypothesis, control group, adequate sample size, confounder checks) when designing and interpreting SEO experiments."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "ugc-fresh-data-program",
@@ -522,7 +531,7 @@
         "Google is accepting applications for its UGC data pipeline (separate from crawling) for forums/social platforms \u2014 review eligibility criteria and apply if any brand forum, reviews, or community section qualifies.",
         "Audit UGC sections for freshness, structure, and update cadence to strengthen eligibility for this or similar data-sharing arrangements."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "url-syntax-handling",
@@ -532,7 +541,7 @@
         "Audit any brand URLs containing square brackets (e.g., faceted/filter parameters) for indexing anomalies and duplicate-URL issues stemming from mixed encoding.",
         "Avoid introducing square brackets into new URL structures until consistent handling is verified."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     },
     {
       "id": "wordpress-platform-maintenance",
@@ -544,7 +553,7 @@
         "Confirm all WordPress-based brand properties and hosts have applied the PHP Core security patch and are on the latest patched core version, including Jetpack's recent accessibility/security update.",
         "Ensure any planned maintenance downtime serves a true 503 (configured outside PHP, e.g., at web server/CDN level) with robots.txt still reachable, to avoid Google dropping URLs after prolonged server errors."
       ],
-      "last_updated": "2026-11-27"
+      "last_updated": "2026-12-12"
     }
   ],
   "processed_urls": [
@@ -568,6 +577,7 @@
     "https://ahrefs.com/blog/new-features-september-2026/",
     "https://ahrefs.com/blog/query-fan-out-chatgpt/",
     "https://ahrefs.com/blog/seo-for-static-sites/",
+    "https://aioseo.com/ai-answer-engines/?utm_source=rss&utm_medium=rss&utm_campaign=ai-answer-engines",
     "https://aioseo.com/featured-images-in-wordpress/?utm_source=rss&utm_medium=rss&utm_campaign=featured-images-in-wordpress",
     "https://aioseo.com/google-alerts-for-seo/?utm_source=rss&utm_medium=rss&utm_campaign=google-alerts-for-seo",
     "https://aioseo.com/yoast-seo-alternative/?utm_source=rss&utm_medium=rss&utm_campaign=yoast-seo-alternative",
@@ -655,12 +665,14 @@
     "https://ipullrank.com/warrant-seo-benchmark-study",
     "https://moz.com/blog/ai-workflows-generate-measurable-revenue",
     "https://moz.com/blog/analyze-log-files-ai-search",
+    "https://moz.com/blog/behavioral-data-for-search-whiteboard-friday",
     "https://moz.com/blog/how-to-speak-stakeholder-language-whiteboard-friday",
     "https://moz.com/blog/prompt-tracking-mistakes-whiteboard-friday",
     "https://moz.com/blog/wtf-is-nl-web-whiteboard-friday",
     "https://rankmath.com/blog/framework-for-ai-visibility/",
     "https://rankmath.com/blog/free-vs-paid-wordpress-plugins/",
     "https://rankmath.com/blog/the-seo-and-geo-checklist/",
+    "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
     "https://research.google/blog/analyzing-technical-documents-with-deep-review/",
     "https://research.google/blog/coherent-long-form-video-generation/",
     "https://research.google/blog/detecting-signs-of-hypertension-using-wearable-sensors/",
@@ -709,6 +721,7 @@
     "https://www.oncrawl.com/technical-seo/technical-seo-checks-easy-process-hard/",
     "https://www.screamingfrog.co.uk/blog/brightonseo-october-26/",
     "https://www.searchenginejournal.com/3-predictions-for-2027-and-why-you-wont-be-able-to-check-them/589263/",
+    "https://www.searchenginejournal.com/45-of-sites-that-lost-search-visits-still-grew-total-traffic/601101/",
     "https://www.searchenginejournal.com/72-of-workers-say-their-ai-skills-are-untested-heres-how-ppc-managers-prove-theirs/596205/",
     "https://www.searchenginejournal.com/9-ai-workflows-that-turn-marketing-data-into-content-ai-cites-recap/598061/",
     "https://www.searchenginejournal.com/a-panda-style-update-within-a-month-according-to-prediction-model-signals/591955/",
@@ -762,6 +775,7 @@
     "https://www.searchenginejournal.com/chatgpt-search-can-draw-on-more-pages-after-a-cloudflare-pilot/593720/",
     "https://www.searchenginejournal.com/chatgpt-signals-consumer-messages-information-seeking/594527/",
     "https://www.searchenginejournal.com/chatgpt-traffic-drop-appears-to-be-a-tracking-problem/593157/",
+    "https://www.searchenginejournal.com/chewy-seo-traffic-growth-ai-referrals/601127/",
     "https://www.searchenginejournal.com/china-wrote-the-first-geo-rulebook-after-a-tv-scandal-western-seos-should-take-notes/593199/",
     "https://www.searchenginejournal.com/claude-rules-fake-sources-ai-answers/592456/",
     "https://www.searchenginejournal.com/cloudflare-moves-monetization-gateway-pay-per-use-into-beta/591719/",
@@ -791,6 +805,7 @@
     "https://www.searchenginejournal.com/google-ads-rolls-out-new-invalid-traffic-overview-card/597098/",
     "https://www.searchenginejournal.com/google-ai-answer-ads-apparel-electronics-report/595984/",
     "https://www.searchenginejournal.com/google-ai-mode-info-monitoring-global-rollout/591312/",
+    "https://www.searchenginejournal.com/google-ai-overview-ai-mode-clicks-ga4-search-console-api/601140/",
     "https://www.searchenginejournal.com/google-ai-overviews-have-more-links-but-not-all-reach-the-web/590762/",
     "https://www.searchenginejournal.com/google-ai-pilot-pays-some-sites-under-0-1-of-ad-revenue/591717/",
     "https://www.searchenginejournal.com/google-analytics-app-conversions-cross-channel-reports/591558/",
@@ -798,6 +813,7 @@
     "https://www.searchenginejournal.com/google-announces-new-query-fan-out-framework-r4t-diffusion/590700/",
     "https://www.searchenginejournal.com/google-brings-ucp-direct-checkout-to-ai-mode-in-canada/595882/",
     "https://www.searchenginejournal.com/google-business-profile-post-view-counts/589128/",
+    "https://www.searchenginejournal.com/google-business-profile-vs-chatgpt-business-hub-what-changes/597852/",
     "https://www.searchenginejournal.com/google-ceo-sundar-pichai-views-search-absorbed-into-agentic-layer/593923/",
     "https://www.searchenginejournal.com/google-changed-its-helpful-content-guidelines-to-emphasize-good-main-content/591943/",
     "https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/591829/",
@@ -806,6 +822,7 @@
     "https://www.searchenginejournal.com/google-discover-to-undergo-dramatic-changes/592626/",
     "https://www.searchenginejournal.com/google-discovers-unexpected-patterns-in-ai-image-generation/596745/",
     "https://www.searchenginejournal.com/google-expands-data-manager-and-adds-uplift-measurement/589025/",
+    "https://www.searchenginejournal.com/google-expands-ucp-checkout-youtube-ads-ecommerce-platforms/601252/",
     "https://www.searchenginejournal.com/google-experimental-soft-navigation-metrics-crux/592820/",
     "https://www.searchenginejournal.com/google-explains-couldnt-fetch-sitemap-errors/592040/",
     "https://www.searchenginejournal.com/google-explains-how-redirects-affect-ranking-signals/595967/",
@@ -909,6 +926,7 @@
     "https://www.searchenginejournal.com/pew-ai-job-loss-expectations-survey/589836/",
     "https://www.searchenginejournal.com/pichai-ai-agents-browsing-protocols/593986/",
     "https://www.searchenginejournal.com/prediction-the-next-massive-google-update-is-around-the-corner/591952/",
+    "https://www.searchenginejournal.com/publisher-traffic-during-googles-november-core-update-u-k-state-of-publishing-2026/600763/",
     "https://www.searchenginejournal.com/rajan-patel-disabled-discover-source-clicks-bug/594579/",
     "https://www.searchenginejournal.com/rank-trackers-suspect-google-results/594049/",
     "https://www.searchenginejournal.com/rank-tracking-broke-in-september-the-future-is-measured-by-brand-revenue/592783/",
@@ -968,6 +986,7 @@
     "https://www.searchenginejournal.com/your-store-is-agent-ready-by-default-we-tested-122-shopify-stores/591767/",
     "https://www.searchenginejournal.com/youtube-gives-you-feedback-on-shorts-before-publishing/589088/",
     "https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/",
+    "https://www.searchenginejournal.com/youtube-says-culture-starts-online-paid-search-teams-hear-about-it-last/600507/",
     "https://www.searchenginejournal.com/youtube-shopping-ask-youtube-ai-search/590662/",
     "https://www.searchenginejournal.com/youtube-test-ask-youtube-shorts-player/592723/",
     "https://www.searchpilot.com/resources/blog/blockbuster-bezos-and-ai-agents-with-jason-goldberg",
@@ -1009,6 +1028,7 @@
     "https://www.semrush.com/blog/my-editing-approaches-framework/",
     "https://www.semrush.com/blog/pillar-page/",
     "https://www.semrush.com/blog/poisoned-serps/",
+    "https://www.semrush.com/blog/search-console-api-ai-performance-data/",
     "https://www.semrush.com/blog/semrush-google-search-console/",
     "https://www.semrush.com/blog/semrush-seo-audit-with-claude/",
     "https://www.semrush.com/blog/semrush-vs-moz/",
@@ -1030,6 +1050,7 @@
     "https://www.seoclarity.net/blog/chatgpt-search-volume-vs-google-oct-2026",
     "https://www.seoclarity.net/blog/enterprise-ai-visibility-platforms-compared-8-options-and-how-to-choose-2026",
     "https://www.seoclarity.net/blog/make-your-products-show-up-in-ai-search",
+    "https://www.seoclarity.net/blog/mcp-for-seo-and-aeo-guide",
     "https://www.seoclarity.net/blog/peec-ai/features-pricing/",
     "https://www.seoclarity.net/blog/prompt-tracking-valid",
     "https://www.seoclarity.net/blog/scrunch-ai/features-pricing",
@@ -1062,6 +1083,8 @@
     "https://www.seroundtable.com/bing-web-mode-42535.html",
     "https://www.seroundtable.com/chatgpt-ads-learn-more-amazon-dsp-42371.html",
     "https://www.seroundtable.com/chatgpt-ads-updates-42623.html",
+    "https://www.seroundtable.com/chatgpt-business-hub-insights-custom-dates-42738.html",
+    "https://www.seroundtable.com/chatgpt-business-hub-open-to-more-businesses-and-adds-verification-methods-42741.html",
     "https://www.seroundtable.com/chatgpt-search-result-tests-42537.html",
     "https://www.seroundtable.com/chatgpt-tools-for-business-42476.html",
     "https://www.seroundtable.com/chatgpt-virtually-try-on-42215.html",
@@ -1123,6 +1146,7 @@
     "https://www.seroundtable.com/google-ads-search-terms-and-ad-combinations-report-42287.html",
     "https://www.seroundtable.com/google-ads-search-terms-match-type-keywords-42463.html",
     "https://www.seroundtable.com/google-ads-sitelinks-ai-mode-42206.html",
+    "https://www.seroundtable.com/google-ads-smart-bidding-continuously-learns-42733.html",
     "https://www.seroundtable.com/google-ads-sourced-videos-42365.html",
     "https://www.seroundtable.com/google-ads-spend-benchmarks-report-competitors-42097.html",
     "https://www.seroundtable.com/google-ads-target-roas-promotion-mode-42150.html",
@@ -1156,6 +1180,7 @@
     "https://www.seroundtable.com/google-ai-mode-multiple-images-42620.html",
     "https://www.seroundtable.com/google-ai-mode-temporary-thread-42539.html",
     "https://www.seroundtable.com/google-ai-mode-text-link-ads-42082.html",
+    "https://www.seroundtable.com/google-ai-mode-where-learn-more-42736.html",
     "https://www.seroundtable.com/google-ai-overview-citation-ai-summaries-42361.html",
     "https://www.seroundtable.com/google-ai-overview-lawsuit-dismissed-42211.html",
     "https://www.seroundtable.com/google-ai-overview-link-tracking-parameters-42219.html",
@@ -1163,6 +1188,7 @@
     "https://www.seroundtable.com/google-ai-overviews-add-to-calendar-42233.html",
     "https://www.seroundtable.com/google-ai-overviews-ai-generated-images-back-42532.html",
     "https://www.seroundtable.com/google-ai-overviews-citations-cards-bottom-42177.html",
+    "https://www.seroundtable.com/google-ai-overviews-external-links-drop-42743.html",
     "https://www.seroundtable.com/google-ai-overviews-global-general-knowledge-quiz-42054.html",
     "https://www.seroundtable.com/google-ai-overviews-label-missing-42337.html",
     "https://www.seroundtable.com/google-ai-overviews-large-brand-names-42195.html",
@@ -1257,6 +1283,7 @@
     "https://www.seroundtable.com/google-personal-intelligence-popup-42468.html",
     "https://www.seroundtable.com/google-position-1-10-hard-map-42053.html",
     "https://www.seroundtable.com/google-posts-higher-42319.html",
+    "https://www.seroundtable.com/google-pre-core-update-volatility-42744.html",
     "https://www.seroundtable.com/google-preferred-source-subscribers-email-42244.html",
     "https://www.seroundtable.com/google-product-listings-direct-merchant-42089.html",
     "https://www.seroundtable.com/google-protected-important-urls-index-42464.html",
@@ -1382,6 +1409,7 @@
     "https://www.seroundtable.com/recap-11-13-2026-42531.html",
     "https://www.seroundtable.com/recap-11-16-2026-42541.html",
     "https://www.seroundtable.com/recap-11-27-2026-42630.html",
+    "https://www.seroundtable.com/recap-12-11-2026-42745.html",
     "https://www.seroundtable.com/rip-nick-wilsdon-42280.html",
     "https://www.seroundtable.com/third-party-google-rank-tracking-broken-42272.html",
     "https://www.seroundtable.com/topics-portfolio-bing-webmaster-tools-42288.html",
@@ -1398,6 +1426,7 @@
     "https://www.seroundtable.com/video-11-06-2026-42469.html",
     "https://www.seroundtable.com/video-11-13-2026-42523.html",
     "https://www.seroundtable.com/video-11-2273-2026-42627.html",
+    "https://www.seroundtable.com/video-12-11-2026-42735.html",
     "https://yoast.com/image-seo-alt-tag-and-title-tag-optimization/",
     "https://yoast.com/one-billion-downloads-user-stories/",
     "https://yoast.com/prompting-guide-ai-website-builders/",
