@@ -441,12 +441,14 @@
     "https://moz.com/blog/behavioral-data-for-search-whiteboard-friday",
     "https://moz.com/blog/how-to-speak-stakeholder-language-whiteboard-friday",
     "https://moz.com/blog/prompt-tracking-mistakes-whiteboard-friday",
+    "https://moz.com/blog/seo-strategy-with-product-mindset-whiteboard-friday",
     "https://moz.com/blog/wtf-is-nl-web-whiteboard-friday",
     "https://rankmath.com/blog/framework-for-ai-visibility/",
     "https://rankmath.com/blog/free-vs-paid-wordpress-plugins/",
     "https://rankmath.com/blog/the-seo-and-geo-checklist/",
     "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
     "https://research.google/blog/analyzing-technical-documents-with-deep-review/",
+    "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
     "https://research.google/blog/coherent-long-form-video-generation/",
     "https://research.google/blog/detecting-signs-of-hypertension-using-wearable-sensors/",
     "https://research.google/blog/does-better-work-always-mean-better-workers/",
@@ -1232,5 +1234,16 @@
     "https://yoast.com/yoast-seo-oct-27-2026/",
     "https://yoast.com/yoast-seo-sept-29-2026/",
     "https://yoast.com/yoast-vs-all-in-one-seo/"
-  ]
+  ],
+  "standing_focus": [
+    "Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.",
+    "Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets \u2014 improves prioritization odds.",
+    "Run an accessibility audit (semantic HTML, alt text, headings, ARIA, keyboard nav) on key templates as dual SEO/accessibility work.",
+    "Build a recurring search test list to catch partners bidding on brand terms in paid ads.",
+    "Use AI-discoverability audit tools as early diagnostics only, not compliance signals; re-audit once community ARD standard finalizes.",
+    "Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data into one interface.",
+    "Audit any content served specifically to AI crawlers/feeds for factual parity with the public site.",
+    "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata."
+  ],
+  "standing_focus_updated": "2026-12-18"
 }
