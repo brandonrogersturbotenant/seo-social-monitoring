@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import re
@@ -17,6 +17,9 @@ MAX_PER_SOURCE = 15
 MAX_ARTICLES_PER_RUN = 100
 # Always include every recent item from these feeds before round-robin fill
 PRIORITY_SOURCES = frozenset({"Google Search Status"})
+# Core updates / status posts stay visible across multiple mornings
+PRIORITY_LOOKBACK_HOURS = 72
+DEFAULT_LOOKBACK_HOURS = 24
 
 
 @dataclass
@@ -26,16 +29,22 @@ class Article:
     source: str
     published: datetime
     summary: str
+    # Unique id for dedupe/processed tracking (Atom entry id may differ from link)
+    uid: str = field(default="")
+
+    def __post_init__(self) -> None:
+        if not self.uid:
+            self.uid = self.url
 
 
 def _parse_published(entry: dict) -> datetime | None:
-    for field in ("published_parsed", "updated_parsed"):
-        parsed = entry.get(field)
+    for field_name in ("published_parsed", "updated_parsed"):
+        parsed = entry.get(field_name)
         if parsed:
             return datetime(*parsed[:6], tzinfo=timezone.utc)
 
-    for field in ("published", "updated"):
-        raw = entry.get(field)
+    for field_name in ("published", "updated"):
+        raw = entry.get(field_name)
         if raw:
             try:
                 return parsedate_to_datetime(raw).astimezone(timezone.utc)
@@ -50,10 +59,22 @@ def _clean_summary(entry: dict) -> str:
     return " ".join(text.split())[:500]
 
 
-def fetch_recent_articles(hours: int = 24) -> list[Article]:
+def _entry_uid(entry: dict, link: str) -> str:
+    """Prefer Atom/RSS entry id so status updates with the same link aren't dropped."""
+    entry_id = (entry.get("id") or "").strip()
+    return entry_id or link
+
+
+def fetch_recent_articles(
+    hours: int = DEFAULT_LOOKBACK_HOURS,
+    *,
+    priority_hours: int = PRIORITY_LOOKBACK_HOURS,
+) -> list[Article]:
     config = load_sources()
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
-    seen_urls: set[str] = set()
+    now = datetime.now(timezone.utc)
+    default_cutoff = now - timedelta(hours=hours)
+    priority_cutoff = now - timedelta(hours=priority_hours)
+    seen_uids: set[str] = set()
     articles: list[Article] = []
 
     headers = {
@@ -68,6 +89,7 @@ def fetch_recent_articles(hours: int = 24) -> list[Article]:
         for feed in config["rss_feeds"]:
             name = feed["name"]
             url = feed["url"]
+            cutoff = priority_cutoff if name in PRIORITY_SOURCES else default_cutoff
             try:
                 response = client.get(url)
                 response.raise_for_status()
@@ -78,14 +100,17 @@ def fetch_recent_articles(hours: int = 24) -> list[Article]:
 
             for entry in parsed.entries:
                 link = entry.get("link", "").strip()
-                if not link or link in seen_urls:
+                if not link:
+                    continue
+                uid = _entry_uid(entry, link)
+                if uid in seen_uids:
                     continue
 
                 published = _parse_published(entry)
                 if published is None or published < cutoff:
                     continue
 
-                seen_urls.add(link)
+                seen_uids.add(uid)
                 articles.append(
                     Article(
                         title=entry.get("title", "Untitled").strip(),
@@ -93,6 +118,7 @@ def fetch_recent_articles(hours: int = 24) -> list[Article]:
                         source=name,
                         published=published,
                         summary=_clean_summary(entry),
+                        uid=uid,
                     )
                 )
 
@@ -116,10 +142,8 @@ def diversify_articles(
     for source in by_source:
         by_source[source].sort(key=lambda a: a.published, reverse=True)
 
-    # Prefer quieter/priority sources first in the rotation by taking
-    # one from each source before allowing extras from any source.
     selected: list[Article] = []
-    selected_urls: set[str] = set()
+    selected_uids: set[str] = set()
     per_source_counts: dict[str, int] = defaultdict(int)
 
     # Pass 0: pin priority feeds (e.g. Google Search Status / core updates)
@@ -129,10 +153,10 @@ def diversify_articles(
                 break
             if per_source_counts[source] >= max_per_source:
                 break
-            if article.url in selected_urls:
+            if article.uid in selected_uids:
                 continue
             selected.append(article)
-            selected_urls.add(article.url)
+            selected_uids.add(article.uid)
             per_source_counts[source] += 1
 
     # Pass 1: one newest article per remaining source
@@ -147,10 +171,10 @@ def diversify_articles(
         if source in PRIORITY_SOURCES and per_source_counts[source]:
             continue
         article = by_source[source][0]
-        if article.url in selected_urls:
+        if article.uid in selected_uids:
             continue
         selected.append(article)
-        selected_urls.add(article.url)
+        selected_uids.add(article.uid)
         per_source_counts[source] = 1
 
     # Pass 2: fill remaining slots round-robin, respecting per-source cap
@@ -163,10 +187,10 @@ def diversify_articles(
             if per_source_counts[source] >= max_per_source:
                 continue
             for article in by_source[source]:
-                if article.url in selected_urls:
+                if article.uid in selected_uids:
                     continue
                 selected.append(article)
-                selected_urls.add(article.url)
+                selected_uids.add(article.uid)
                 per_source_counts[source] += 1
                 changed = True
                 break
@@ -177,4 +201,61 @@ def diversify_articles(
         f"{src}={count}" for src, count in sorted(per_source_counts.items())
     )
     print(f"   Diversified to {len(selected)} articles ({source_summary})")
+    return selected
+
+
+def select_articles_for_brief(
+    recent: list[Article],
+    brain: dict,
+    *,
+    min_sources: int = 6,
+) -> list[Article]:
+    """Build the article set for today's skim.
+
+    - Prefer never-seen articles
+    - Always include Google Search Status from the priority lookback (even if seen)
+    - If the day would be too thin, backfill other recent sources so the brief
+      still reflects the last 24h industry pulse
+    """
+    from src.brain import filter_unprocessed
+
+    processed = set(brain.get("processed_urls", []))
+    new_articles = filter_unprocessed(recent, brain)
+    status = [a for a in recent if a.source in PRIORITY_SOURCES]
+
+    seed: list[Article] = []
+    seen: set[str] = set()
+    for article in list(status) + list(new_articles):
+        if article.uid in seen:
+            continue
+        seed.append(article)
+        seen.add(article.uid)
+
+    selected = diversify_articles(seed)
+    selected_uids = {a.uid for a in selected}
+    sources = {a.source for a in selected}
+
+    if len(sources) < min_sources:
+        # Backfill distinct publishers from the full recent window (processed OK)
+        for article in diversify_articles(recent):
+            if article.uid in selected_uids:
+                continue
+            if article.source in sources:
+                continue
+            selected.append(article)
+            selected_uids.add(article.uid)
+            sources.add(article.source)
+            if len(sources) >= min_sources:
+                break
+
+    selected.sort(
+        key=lambda a: (
+            0 if a.source in PRIORITY_SOURCES else 1,
+            -a.published.timestamp(),
+        )
+    )
+    print(
+        f"   Brief set: {len(selected)} articles across {len(sources)} sources "
+        f"({sum(1 for a in selected if a.uid not in processed and a.url not in processed)} new)"
+    )
     return selected

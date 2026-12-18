@@ -79,12 +79,23 @@ def save_brain(brain: dict) -> None:
 
 def filter_unprocessed(articles: list, brain: dict) -> list:
     processed = set(brain.get("processed_urls", []))
-    return [a for a in articles if a.url not in processed]
+    return [
+        a
+        for a in articles
+        if getattr(a, "uid", None) not in processed and a.url not in processed
+    ]
 
 
-def mark_processed(brain: dict, urls: list[str]) -> None:
+def mark_processed(brain: dict, articles_or_ids: list) -> None:
+    """Record article uids (preferred) or raw url/id strings as processed."""
     processed = set(brain.get("processed_urls", []))
-    processed.update(urls)
+    for item in articles_or_ids:
+        if hasattr(item, "uid"):
+            processed.add(item.uid)
+            if item.url:
+                processed.add(item.url)
+        else:
+            processed.add(str(item))
     brain["processed_urls"] = sorted(processed)
 
 

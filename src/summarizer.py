@@ -10,6 +10,7 @@ from src.fetcher import Article
 
 DEFAULT_MODEL = "claude-sonnet-5"
 MAX_UPDATES = 8
+MIN_UPDATES_TARGET = 5
 MAX_STANDING_FOCUS = 8
 MAX_TOKENS = 6000
 MAX_BLURB_CHARS = 420
@@ -49,24 +50,27 @@ Summary: {summary}
     return f"""You are Brandon's SEO skim brief writer. Brands: {brands}.
 Today is {today}.
 
-Goal: a brief he can finish in under 5 minutes. Ruthlessly short. No essays. No card layouts.
+Goal: a useful under-5-minute skim — short, but NOT empty. Aim for {MIN_UPDATES_TARGET}–{update_cap} source bullets when the article list has material. No essays. No card layouts.
 
 ## A) Today's updates — one bullet per SOURCE
-Return at most {update_cap} items. ONE item per source (merge that source's stories into one blurb).
-Skip fluff, product ads, and minor noise.
+Return {MIN_UPDATES_TARGET}–{update_cap} items when articles support it (cap {update_cap}).
+ONE item per source (merge that source's stories into one blurb).
+Skip only pure fluff / product ads. Prefer breadth across sources over ultra-minimal digests.
+Do NOT collapse a multi-source day down to 1–2 bullets.
 
 Each blurb is MAX 3 short sentences covering: what happened → why it matters → what to do (or "watch only").
 No brand domain names. Under {MAX_BLURB_CHARS} characters.
 
-### CRITICAL: Google Search Status
-If Google Search Status has a core/spam/ranking update or incident:
-- It MUST be first in updates
-- Blurb = quick rundown of what Google announced, rollout/completed status, and what to do
+### CRITICAL: Google Search Status / core updates
+If ANY Google Search Status article is present (core update, spam update, ranking update, incident — including "RESOLVED" / rollout complete):
+- It MUST be the first item in updates — never omit it
+- Also put a one-liner about it in standing_focus when it's active or newly completed
+- Blurb = quick rundown: what Google announced, rolling out vs completed, what it targets / what to do now
 - Prefer the official status.search.google.com URL
 
 ## B) Standing focus — the email "brain" (COMPLETE rewrite every run)
 Return a COMPLETE revised standing_focus list of at most {focus_cap} one-liners.
-These are the only brain items in the email — highest-leverage actions, live situations, and research findings worth acting on.
+Highest-leverage actions, live situations (including active/recent Google updates), and research worth acting on.
 Rewrite/merge/drop from the existing standing_focus + today's news + archive titles.
 Each line under {MAX_FOCUS_CHARS} chars. No dates as prefixes. No brand domains.
 Do NOT return 50 topics. Do NOT use multi-bullet mini-essays.
@@ -104,7 +108,7 @@ def generate_briefing(articles: list[Article], brain: dict) -> dict:
     model = get_env("ANTHROPIC_MODEL", DEFAULT_MODEL)
 
     try:
-        return _call_and_parse(client, model, articles, brain, compact=False)
+        briefing = _call_and_parse(client, model, articles, brain, compact=False)
     except RuntimeError as first_exc:
         msg = str(first_exc).lower()
         if any(
@@ -113,7 +117,9 @@ def generate_briefing(articles: list[Article], brain: dict) -> dict:
         ):
             raise
         print(f"  [warn] Briefing parse failed ({first_exc}); retrying compact prompt...")
-        return _call_and_parse(client, model, articles, brain, compact=True)
+        briefing = _call_and_parse(client, model, articles, brain, compact=True)
+
+    return _ensure_google_status(briefing, articles)
 
 
 def _call_and_parse(
@@ -256,6 +262,64 @@ def _normalize_briefing(data: dict) -> dict:
         "priorities": [],
         "brain_updates": {"topics": [], "drop_topic_ids": []},
     }
+
+
+def _ensure_google_status(briefing: dict, articles: list[Article]) -> dict:
+    """Hard-guarantee Google Search Status appears first when present in the article set."""
+    status_articles = [a for a in articles if a.source == "Google Search Status"]
+    if not status_articles:
+        return briefing
+
+    updates = list(briefing.get("updates") or [])
+    status_keys = ("google search status", "core update", "spam update", "status.search.google")
+
+    def _is_status_update(item: dict) -> bool:
+        blob = f"{item.get('source', '')} {item.get('blurb', '')} {item.get('url', '')}".lower()
+        return any(k in blob for k in status_keys)
+
+    existing = [u for u in updates if _is_status_update(u)]
+    others = [u for u in updates if not _is_status_update(u)]
+
+    if existing:
+        briefing["updates"] = existing[:1] + others
+        return briefing
+
+    # Model omitted it — synthesize a concise blurb from the newest status entries
+    newest = sorted(status_articles, key=lambda a: a.published, reverse=True)
+    titles = []
+    for article in newest[:3]:
+        title = article.title.strip()
+        if title and title not in titles:
+            titles.append(title)
+    headline = titles[0] if titles else "Google Search status update"
+    extra = "; ".join(titles[1:]) if len(titles) > 1 else ""
+    summary_bits = " ".join(
+        (a.summary or "").strip() for a in newest[:2] if (a.summary or "").strip()
+    )
+    summary_bits = " ".join(summary_bits.split())[:220]
+    blurb = f"{headline}."
+    if extra:
+        blurb += f" Also: {extra}."
+    if summary_bits:
+        blurb += f" {summary_bits}"
+    blurb += " Check GSC for ranking shifts; avoid reactive content changes until patterns clear."
+    blurb = blurb[:MAX_BLURB_CHARS]
+
+    injected = {
+        "source": "Google Search Status",
+        "url": newest[0].url,
+        "blurb": blurb,
+    }
+    briefing["updates"] = [injected] + others[: MAX_UPDATES - 1]
+
+    focus = list(briefing.get("standing_focus") or [])
+    focus_line = f"Google Search: {headline} — monitor GSC impact; don't churn content mid-volatility."
+    if not any("google" in str(x).lower() and "update" in str(x).lower() for x in focus):
+        focus = [focus_line[:MAX_FOCUS_CHARS]] + focus
+        briefing["standing_focus"] = focus[:MAX_STANDING_FOCUS]
+
+    print("  [info] Injected Google Search Status update (model omitted it)")
+    return briefing
 
 
 def _extract_text(response) -> str:

@@ -8,13 +8,12 @@ from collections import Counter
 
 from src.brain import (
     apply_standing_focus,
-    filter_unprocessed,
     load_brain,
     mark_processed,
     save_brain,
 )
 from src.emailer import send_briefing, send_failure_alert
-from src.fetcher import diversify_articles, fetch_recent_articles
+from src.fetcher import fetch_recent_articles, select_articles_for_brief
 from src.summarizer import generate_briefing
 
 
@@ -30,19 +29,17 @@ def _github_run_url() -> str | None:
 def run() -> None:
     print("SEO Morning Brief — starting run\n")
 
-    print("1. Fetching RSS feeds (last 24h)...")
-    articles = fetch_recent_articles(hours=24)
+    print("1. Fetching RSS feeds (24h; Google Status 72h)...")
+    articles = fetch_recent_articles()
     by_source = Counter(a.source for a in articles)
     print(f"   Found {len(articles)} articles across all feeds")
     if by_source:
         print("   By source: " + ", ".join(f"{k}={v}" for k, v in sorted(by_source.items())))
 
     brain = load_brain()
-    new_articles = filter_unprocessed(articles, brain)
-    print(f"   {len(new_articles)} are new (not previously processed)")
+    articles_to_process = select_articles_for_brief(articles, brain)
 
     print("\n2. Generating skim briefing with Claude...")
-    articles_to_process = diversify_articles(new_articles)
     briefing = generate_briefing(articles_to_process, brain)
     updates = briefing.get("updates") or []
     focus = briefing.get("standing_focus") or []
@@ -52,7 +49,7 @@ def run() -> None:
 
     print("\n3. Updating standing focus...")
     apply_standing_focus(brain, focus)
-    mark_processed(brain, [a.url for a in articles_to_process])
+    mark_processed(brain, articles_to_process)
     save_brain(brain)
     print(f"   Standing focus now has {len(brain.get('standing_focus') or [])} items")
 
