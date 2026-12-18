@@ -29,7 +29,7 @@ Pilot MCP-based/agentic SEO tools (including Semrush MCP and general MCP-server 
 
 ## AI Citations
 
-Reframe KPIs around appearing more often over time, not holding a permanent citation — citation volatility is normal and shifts with model/UI updates (e.g., AI Overviews external-link rates swinging between 15% and 70%).
+Google, Bing, and ChatGPT each define 'AI visibility' differently (clicks vs. citations vs. mentions) and none expose the user prompt — normalize methodology before blending cross-platform AI-visibility KPIs.
 
 
 ## AI Content Parity / Shadow Web Risk
@@ -79,7 +79,7 @@ Run a layered diagnostic (crawlability/access, content accuracy, structured data
 
 ## AI Shopping Agent Readiness
 
-Audit plan/pricing/product pages for plain-text answers to common transactional questions (cancellation, billing, trial terms, fees) rather than relying solely on structured data.
+Real-world agent testing (trip booking, purchases) shows AI agents are fragile and default to generic picks when sites lack clear plain-text answers on key transactional flows — test signup/pricing/cancellation pages directly with an agent.
 
 
 ## AI Visibility Monitoring Tools
@@ -142,9 +142,9 @@ Audit cross-team ownership gaps for technical SEO changes spanning multiple bran
 Audit live listing/product SERP presentation (prices, sale badges, images) against current source feed data to catch Google's cached/derived data mismatches.
 
 
-## Google Algorithm Update
+## Google Core Update
 
-Check GSC Performance and Manual Actions reports across all brand properties given confirmed significant pre-core-update volatility following the completed December 2026 spam update (Dec 8-9); watch for official confirmation of the pre-announced December 2026 core update.
+December 2026 core update is RESOLVED (ran Nov 24–Dec 18, 16 days); check GSC Performance/Manual Actions now for post-update baselines. January 2027 core update is already pre-announced — plan measurement windows around it.
 
 
 ## Google Indexing API
@@ -159,7 +159,12 @@ Keep Search Profile badge widgets live on named-author pages for mobile, since t
 
 ## GSC Reporting
 
-Integrate the new Search Console API AI-performance data (back to May 18) and GA4's new AI Overviews/AI Mode report into dashboards, replacing manual UI exports and dedup'ing against standard click totals.
+AI Overview and AI Mode clicks are now live in Search Console reporting — pull this into dashboards; also note new rater guidance targeting fake/manipulated publish dates, so audit date accuracy on older content.
+
+
+## Headless CMS SEO Gaps
+
+Headless WordPress (Next.js/Astro frontends) frequently fails to pass dashboard-managed titles, meta, schema, and redirects through to the rendered frontend — audit any decoupled CMS setup for this silent SEO leak.
 
 
 ## Helpful Content Guidelines — Main Content & Fake Authors
@@ -184,7 +189,7 @@ If any brand property functions as a large listing/directory/aggregator site, au
 
 ## Local SEO / GBP
 
-Use GBP post view counts (Search + Maps, 18-month lookback) to benchmark and optimize post content types, and increase posting cadence given Google Posts' higher placement in the local knowledge panel.
+New alpha GBP Reviews API (v1alpha) separates reviews into its own service with a summary endpoint; GBP link-filtering/location-groups doc was rewritten this week and Order Online links now support logos — review all three for multi-location profiles.
 
 
 ## Local Service Ads Lead Reporting
@@ -219,7 +224,7 @@ Prioritize investment in direct channels (email, app, community) to hedge agains
 
 ## Rank Tracking Reliability
 
-Cross-check any third-party rank-tracking tool output against GSC Performance data given ongoing scraper-blocking, goto-link throttling, and reported result poisoning/fake data aimed at rank-tracking bots.
+Google dropped its lawsuit against SerpApi after repeated court setbacks (dismissed without prejudice) — scraper-based rank tracking remains legally unsettled; keep cross-checking vendor data against GSC.
 
 
 ## Reddit Brand Communities
@@ -245,11 +250,6 @@ Check whether any health/safety-adjacent brand content falls into categories whe
 ## Schema — Video Structured Data
 
 Add creator/author properties to VideoObject schema on any video content to strengthen E-E-A-T signals.
-
-
-## Static Site SEO Gaps
-
-Audit any static-site-generator-based brand property or microsite for manually-required canonicals, sitemaps, redirects, metadata, schema, and 404 handling that CMS plugins normally automate.
 
 
 ## Technical SEO Process

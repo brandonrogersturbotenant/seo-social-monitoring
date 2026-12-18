@@ -34,8 +34,8 @@
     {
       "id": "ai-citation-behavior",
       "title": "AI Citations",
-      "last_updated": "2026-12-12",
-      "snippet": "Reframe KPIs around appearing more often over time, not holding a permanent citation \u2014 citation volatility is normal and shifts with model/UI updates (e.g., AI Overviews external-link rates swinging between 15% and 70%)."
+      "snippet": "Google, Bing, and ChatGPT each define 'AI visibility' differently (clicks vs. citations vs. mentions) and none expose the user prompt \u2014 normalize methodology before blending cross-platform AI-visibility KPIs.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "shadow-web-ai-content-parity",
@@ -94,8 +94,8 @@
     {
       "id": "ai-shopping-agent-readiness",
       "title": "AI Shopping Agent Readiness",
-      "last_updated": "2026-12-12",
-      "snippet": "Audit plan/pricing/product pages for plain-text answers to common transactional questions (cancellation, billing, trial terms, fees) rather than relying solely on structured data."
+      "snippet": "Real-world agent testing (trip booking, purchases) shows AI agents are fragile and default to generic picks when sites lack clear plain-text answers on key transactional flows \u2014 test signup/pricing/cancellation pages directly with an agent.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "ai-visibility-monitoring-tools",
@@ -171,9 +171,9 @@
     },
     {
       "id": "google-ranking-volatility-tracking",
-      "title": "Google Algorithm Update",
-      "last_updated": "2026-12-12",
-      "snippet": "Check GSC Performance and Manual Actions reports across all brand properties given confirmed significant pre-core-update volatility following the completed December 2026 spam update (Dec 8-9); watch for official confirmation of the pre-announced December 2026 core update."
+      "title": "Google Core Update",
+      "snippet": "December 2026 core update is RESOLVED (ran Nov 24\u2013Dec 18, 16 days); check GSC Performance/Manual Actions now for post-update baselines. January 2027 core update is already pre-announced \u2014 plan measurement windows around it.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "google-indexing-api-access-delays",
@@ -190,8 +190,14 @@
     {
       "id": "search-console-reporting-reliability",
       "title": "GSC Reporting",
-      "last_updated": "2026-12-12",
-      "snippet": "Integrate the new Search Console API AI-performance data (back to May 18) and GA4's new AI Overviews/AI Mode report into dashboards, replacing manual UI exports and dedup'ing against standard click totals."
+      "snippet": "AI Overview and AI Mode clicks are now live in Search Console reporting \u2014 pull this into dashboards; also note new rater guidance targeting fake/manipulated publish dates, so audit date accuracy on older content.",
+      "last_updated": "2026-12-18"
+    },
+    {
+      "id": "static-site-seo-gaps",
+      "title": "Headless CMS SEO Gaps",
+      "snippet": "Headless WordPress (Next.js/Astro frontends) frequently fails to pass dashboard-managed titles, meta, schema, and redirects through to the rendered frontend \u2014 audit any decoupled CMS setup for this silent SEO leak.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "helpful-content-main-content-authors",
@@ -220,8 +226,8 @@
     {
       "id": "google-business-profile-updates",
       "title": "Local SEO / GBP",
-      "last_updated": "2026-12-12",
-      "snippet": "Use GBP post view counts (Search + Maps, 18-month lookback) to benchmark and optimize post content types, and increase posting cadence given Google Posts' higher placement in the local knowledge panel."
+      "snippet": "New alpha GBP Reviews API (v1alpha) separates reviews into its own service with a summary endpoint; GBP link-filtering/location-groups doc was rewritten this week and Order Online links now support logos \u2014 review all three for multi-location profiles.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "local-service-ads-reporting",
@@ -262,8 +268,8 @@
     {
       "id": "rank-tracking-reliability",
       "title": "Rank Tracking Reliability",
-      "last_updated": "2026-12-12",
-      "snippet": "Cross-check any third-party rank-tracking tool output against GSC Performance data given ongoing scraper-blocking, goto-link throttling, and reported result poisoning/fake data aimed at rank-tracking bots."
+      "snippet": "Google dropped its lawsuit against SerpApi after repeated court setbacks (dismissed without prejudice) \u2014 scraper-based rank tracking remains legally unsettled; keep cross-checking vendor data against GSC.",
+      "last_updated": "2026-12-18"
     },
     {
       "id": "reddit-brand-communities",
@@ -294,12 +300,6 @@
       "title": "Schema \u2014 Video Structured Data",
       "last_updated": "2026-12-12",
       "snippet": "Add creator/author properties to VideoObject schema on any video content to strengthen E-E-A-T signals."
-    },
-    {
-      "id": "static-site-seo-gaps",
-      "title": "Static Site SEO Gaps",
-      "last_updated": "2026-12-12",
-      "snippet": "Audit any static-site-generator-based brand property or microsite for manually-required canonicals, sitemaps, redirects, metadata, schema, and 404 handling that CMS plugins normally automate."
     },
     {
       "id": "technical-seo-process-discipline",
@@ -350,6 +350,7 @@
     "https://aioseo.com/ai-answer-engines/?utm_source=rss&utm_medium=rss&utm_campaign=ai-answer-engines",
     "https://aioseo.com/featured-images-in-wordpress/?utm_source=rss&utm_medium=rss&utm_campaign=featured-images-in-wordpress",
     "https://aioseo.com/google-alerts-for-seo/?utm_source=rss&utm_medium=rss&utm_campaign=google-alerts-for-seo",
+    "https://aioseo.com/headless-wordpress-seo/?utm_source=rss&utm_medium=rss&utm_campaign=headless-wordpress-seo",
     "https://aioseo.com/yoast-seo-alternative/?utm_source=rss&utm_medium=rss&utm_campaign=yoast-seo-alternative",
     "https://blog.google/company-news/inside-google/around-the-globe/google-asia/e-conomy-sea-report-2026/",
     "https://blog.google/company-news/outreach-and-initiatives/arts-culture/esther-mahlangu/",
@@ -388,6 +389,7 @@
     "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
     "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
     "https://blog.google/innovation-and-ai/technology/families/teens-ai-research-findings/",
+    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
     "https://blog.google/innovation-and-ai/technology/health/medgemma-global-healthcare/",
     "https://blog.google/innovation-and-ai/technology/xr-ar/three-google-supported-projects-premiere-during-the-83rd-venice-international-film-festival/",
     "https://blog.google/products-and-platforms/devices/googlebook/first-look-googlebook/",
@@ -402,6 +404,7 @@
     "https://blog.google/products-and-platforms/products/search/coffee-tips-google-search/",
     "https://blog.google/products-and-platforms/products/search/fashion-capital-style-searches/",
     "https://blog.google/products-and-platforms/products/search/frightgeist-halloween-trends-2026/",
+    "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
     "https://blog.google/products-and-platforms/products/search/halloween-tips-2026/",
     "https://blog.google/products-and-platforms/products/search/holiday-prep-search-2026/",
     "https://blog.google/products-and-platforms/products/search/holiday-travel-trends-2026/",
@@ -460,12 +463,14 @@
     "https://seranking.com/blog/ahrefs-alternatives/",
     "https://seranking.com/blog/ai-content-refresh-workflow/",
     "https://seranking.com/blog/find-all-pages-on-a-website/",
+    "https://seranking.com/blog/keyword-clustering/",
     "https://seranking.com/blog/llms-txt/",
     "https://seranking.com/blog/se-ranking-reviews/",
     "https://seranking.com/blog/semrush-alternatives/",
     "https://seranking.com/blog/seo-content-automation/",
     "https://sparktoro.com/blog/is-ai-visibility-a-marketing-boondoggle/",
     "https://sparktoro.com/blog/what-pokemon-pokopia-taught-me-about-the-future-of-marketing/",
+    "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
     "https://www.debugbear.com/blog/astro-tutorial",
     "https://www.debugbear.com/blog/example-dot-com-redesign-history",
     "https://www.growth-memo.com/p/2027-seo-planning-workbook",
@@ -524,6 +529,7 @@
     "https://www.searchenginejournal.com/ask-an-seo-do-comparison-posts-roundups-listicles-still-have-any-value/585084/",
     "https://www.searchenginejournal.com/ask-an-seo-does-product-page-copy-matter-since-agents-read-feeds/585090/",
     "https://www.searchenginejournal.com/ask-an-seo-how-can-i-tell-if-my-images-are-optimised-for-multimodal-search/593861/",
+    "https://www.searchenginejournal.com/ask-an-seo-how-to-handle-temporarily-out-of-stock-products-without-losing-visibility/595978/",
     "https://www.searchenginejournal.com/at-mod-world-reddits-ceo-gave-brands-more-reasons-to-build-communities/594247/",
     "https://www.searchenginejournal.com/automattic-matt-mullenweg-fail-to-dismiss-wp-engine-antitrust-claims/591210/",
     "https://www.searchenginejournal.com/b2b-brand-consideration-day-zero-decides-the-shortlist/588593/",
@@ -581,6 +587,7 @@
     "https://www.searchenginejournal.com/google-analytics-app-conversions-cross-channel-reports/591558/",
     "https://www.searchenginejournal.com/google-analytics-include-hostname-filters/590336/",
     "https://www.searchenginejournal.com/google-announces-new-query-fan-out-framework-r4t-diffusion/590700/",
+    "https://www.searchenginejournal.com/google-bing-chatgpt-count-ai-visibility-3-different-ways-none-show-the-prompt/600603/",
     "https://www.searchenginejournal.com/google-brings-ucp-direct-checkout-to-ai-mode-in-canada/595882/",
     "https://www.searchenginejournal.com/google-business-profile-post-view-counts/589128/",
     "https://www.searchenginejournal.com/google-business-profile-vs-chatgpt-business-hub-what-changes/597852/",
@@ -588,6 +595,7 @@
     "https://www.searchenginejournal.com/google-changed-its-helpful-content-guidelines-to-emphasize-good-main-content/591943/",
     "https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/591829/",
     "https://www.searchenginejournal.com/google-crawls-raw-and-encoded-bracket-urls-separately/593765/",
+    "https://www.searchenginejournal.com/google-december-2026-core-update-complete/602140/",
     "https://www.searchenginejournal.com/google-desktop-mobile-ctr-q2-2026/591402/",
     "https://www.searchenginejournal.com/google-discover-to-undergo-dramatic-changes/592626/",
     "https://www.searchenginejournal.com/google-discovers-unexpected-patterns-in-ai-image-generation/596745/",
@@ -649,6 +657,7 @@
     "https://www.searchenginejournal.com/how-are-enterprise-seo-pros-measuring-ai-overviews-llms-webinar/590971/",
     "https://www.searchenginejournal.com/how-i-decide-where-the-next-100000-of-marketing-budget-should-go/593211/",
     "https://www.searchenginejournal.com/how-local-businesses-can-build-visibility-in-ai-search/588095/",
+    "https://www.searchenginejournal.com/how-many-conversions-sell-a-car-the-ppc-measurement-question-to-ask/601361/",
     "https://www.searchenginejournal.com/how-to-build-a-content-distribution-system-that-compounds/590545/",
     "https://www.searchenginejournal.com/how-to-build-local-pages-ai-systems-can-find-and-trust/588097/",
     "https://www.searchenginejournal.com/how-to-connect-ai-search-visibility-to-local-leads/588096/",
@@ -672,6 +681,7 @@
     "https://www.searchenginejournal.com/liveramp-expands-openai-partnership-chatgpt-ads/591510/",
     "https://www.searchenginejournal.com/llms-are-time-machines-that-dont-tell-you-how-far-you-went/590090/",
     "https://www.searchenginejournal.com/lost-in-translation-how-language-changes-which-brand-ai-recommends/591585/",
+    "https://www.searchenginejournal.com/martin-splitt-leaves-google/602159/",
     "https://www.searchenginejournal.com/matt-mullenweg-apparently-back-in-charge-at-automattic/589251/",
     "https://www.searchenginejournal.com/meta-delays-business-terms-crawling/594388/",
     "https://www.searchenginejournal.com/meta-published-2-documents-about-muse-and-only-one-mentions-attacks/589071/",
@@ -760,6 +770,7 @@
     "https://www.searchenginejournal.com/youtube-shopping-ask-youtube-ai-search/590662/",
     "https://www.searchenginejournal.com/youtube-test-ask-youtube-shorts-player/592723/",
     "https://www.searchpilot.com/resources/blog/blockbuster-bezos-and-ai-agents-with-jason-goldberg",
+    "https://www.searchpilot.com/resources/blog/can-you-trust-your-ai-visibility-numbers-with-ray-grieselhuber",
     "https://www.searchpilot.com/resources/blog/what-thousands-of-seo-tests-taught-us-about-enterprise-search-with-tom-anthony",
     "https://www.searchpilot.com/resources/blog/winning-ai-citations-isnt-the-same-as-winning-in-search-with-cyrus-shepard",
     "https://www.searchpilot.com/resources/blog/your-highest-value-customers-are-moving-to-ai-first-with-richard-lim",
@@ -820,8 +831,10 @@
     "https://www.seoclarity.net/blog/chatgpt-search-volume-vs-google-oct-2026",
     "https://www.seoclarity.net/blog/enterprise-ai-visibility-platforms-compared-8-options-and-how-to-choose-2026",
     "https://www.seoclarity.net/blog/make-your-products-show-up-in-ai-search",
+    "https://www.seoclarity.net/blog/marketing-to-agents-executive-briefing",
     "https://www.seoclarity.net/blog/mcp-for-seo-and-aeo-guide",
     "https://www.seoclarity.net/blog/peec-ai/features-pricing/",
+    "https://www.seoclarity.net/blog/profound-features-pricing-and-key-considerations",
     "https://www.seoclarity.net/blog/prompt-tracking-valid",
     "https://www.seoclarity.net/blog/scrunch-ai/features-pricing",
     "https://www.seoclarity.net/blog/what-metas-muse-means-for-enterprise-ecommerce",
@@ -925,6 +938,7 @@
     "https://www.seroundtable.com/google-ads-text-customization-asset-previews-42264.html",
     "https://www.seroundtable.com/google-ads-translation-tool-42351.html",
     "https://www.seroundtable.com/google-ads-updated-billing-menu-42242.html",
+    "https://www.seroundtable.com/google-ads-updates-location-groups-gbp-link-filtering-42700.html",
     "https://www.seroundtable.com/google-ads-updates-sexual-content-policy-42306.html",
     "https://www.seroundtable.com/google-ads-updates-smart-bidding-learning-doc-42345.html",
     "https://www.seroundtable.com/google-ads-video-campaign-group-42027.html",
@@ -950,6 +964,7 @@
     "https://www.seroundtable.com/google-ai-mode-multiple-images-42620.html",
     "https://www.seroundtable.com/google-ai-mode-temporary-thread-42539.html",
     "https://www.seroundtable.com/google-ai-mode-text-link-ads-42082.html",
+    "https://www.seroundtable.com/google-ai-mode-time-stamping-42748.html",
     "https://www.seroundtable.com/google-ai-mode-where-learn-more-42736.html",
     "https://www.seroundtable.com/google-ai-overview-citation-ai-summaries-42361.html",
     "https://www.seroundtable.com/google-ai-overview-lawsuit-dismissed-42211.html",
@@ -988,6 +1003,7 @@
     "https://www.seroundtable.com/google-business-profiles-ordering-controls-42411.html",
     "https://www.seroundtable.com/google-business-profiles-permanently-closed-42121.html",
     "https://www.seroundtable.com/google-business-profiles-review-appeals-delays-42331.html",
+    "https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html",
     "https://www.seroundtable.com/google-business-profiles-set-your-hours-automatically-42151.html",
     "https://www.seroundtable.com/google-business-profiles-spike-in-spam-reviews-42123.html",
     "https://www.seroundtable.com/google-business-profiles-verification-government-id-42329.html",
@@ -997,12 +1013,14 @@
     "https://www.seroundtable.com/google-crawled-discovered-currently-not-indexed-42507.html",
     "https://www.seroundtable.com/google-crawling-indexing-serving-data-42225.html",
     "https://www.seroundtable.com/google-dataset-search-broken-42315.html",
+    "https://www.seroundtable.com/google-december-2026-core-update-done-42784.html",
     "https://www.seroundtable.com/google-discover-disabling-clicks-42369.html",
     "https://www.seroundtable.com/google-discover-hyper-personalized-concierge-experience-42276.html",
     "https://www.seroundtable.com/google-downplays-importance-of-fresh-index-reporting-42381.html",
     "https://www.seroundtable.com/google-dropping-ai-mode-again-42534.html",
     "https://www.seroundtable.com/google-drops-free-product-listings-eea-42113.html",
     "https://www.seroundtable.com/google-drops-healthcare-review-snippets-42248.html",
+    "https://www.seroundtable.com/google-drops-lawsuit-against-serpapi-42792.html",
     "https://www.seroundtable.com/google-earnings-q326-42403.html",
     "https://www.seroundtable.com/google-email-site-reputation-policy-eea-42462.html",
     "https://www.seroundtable.com/google-european-ecosystem-carousel-live-42083.html",
@@ -1017,6 +1035,7 @@
     "https://www.seroundtable.com/google-images-suggested-by-al-42096.html",
     "https://www.seroundtable.com/google-jpeg-xl-42352.html",
     "https://www.seroundtable.com/google-local-business-query-units-42115.html",
+    "https://www.seroundtable.com/google-local-order-online-logo-links-42788.html",
     "https://www.seroundtable.com/google-local-pack-no-reviews-bug-42624.html",
     "https://www.seroundtable.com/google-local-panel-layout-42356.html",
     "https://www.seroundtable.com/google-local-panel-two-rows-of-buttons-42176.html",
@@ -1061,6 +1080,7 @@
     "https://www.seroundtable.com/google-search-analytics-api-addition-42544.html",
     "https://www.seroundtable.com/google-search-bar-testing-ai-mode-button-42110.html",
     "https://www.seroundtable.com/google-search-cdn-42511.html",
+    "https://www.seroundtable.com/google-search-christmas-porcelain-keepsake-42796.html",
     "https://www.seroundtable.com/google-search-console-ai-reporting-change-42099.html",
     "https://www.seroundtable.com/google-search-console-dark-mode-42224.html",
     "https://www.seroundtable.com/google-search-console-does-not-show-all-links-42407.html",
@@ -1076,6 +1096,7 @@
     "https://www.seroundtable.com/google-search-more-products-test-42191.html",
     "https://www.seroundtable.com/google-search-old-domain-42279.html",
     "https://www.seroundtable.com/google-search-on-pdfs-42291.html",
+    "https://www.seroundtable.com/google-search-products-how-to-style-section-42791.html",
     "https://www.seroundtable.com/google-search-profile-badge-42106.html",
     "https://www.seroundtable.com/google-search-profiles-adds-linkedin-42458.html",
     "https://www.seroundtable.com/google-search-profiles-follow-button-removed-42169.html",
@@ -1121,6 +1142,7 @@
     "https://www.seroundtable.com/googles-28th-birthday-doodle-42171.html",
     "https://www.seroundtable.com/ilc-yahoo-42528.html",
     "https://www.seroundtable.com/is-it-new-ai-scan-tool-42322.html",
+    "https://www.seroundtable.com/martin-splitt-leaves-google-42794.html",
     "https://www.seroundtable.com/microsoft-365-outages-microsoft-ads-42533.html",
     "https://www.seroundtable.com/microsoft-advertising-ads-in-copilot-42629.html",
     "https://www.seroundtable.com/microsoft-advertising-optimization-experiments-42203.html",
@@ -1180,6 +1202,7 @@
     "https://www.seroundtable.com/recap-11-16-2026-42541.html",
     "https://www.seroundtable.com/recap-11-27-2026-42630.html",
     "https://www.seroundtable.com/recap-12-11-2026-42745.html",
+    "https://www.seroundtable.com/recap-12-18-2026-42793.html",
     "https://www.seroundtable.com/rip-nick-wilsdon-42280.html",
     "https://www.seroundtable.com/third-party-google-rank-tracking-broken-42272.html",
     "https://www.seroundtable.com/topics-portfolio-bing-webmaster-tools-42288.html",
@@ -1197,9 +1220,11 @@
     "https://www.seroundtable.com/video-11-13-2026-42523.html",
     "https://www.seroundtable.com/video-11-2273-2026-42627.html",
     "https://www.seroundtable.com/video-12-11-2026-42735.html",
+    "https://www.seroundtable.com/video-12-18-2026-42789.html",
     "https://yoast.com/image-seo-alt-tag-and-title-tag-optimization/",
     "https://yoast.com/one-billion-downloads-user-stories/",
     "https://yoast.com/prompting-guide-ai-website-builders/",
+    "https://yoast.com/the-december-2026-seo-update-by-yoast-recap/",
     "https://yoast.com/the-october-2026-seo-update-by-yoast-recap/",
     "https://yoast.com/the-september-2026-seo-update-by-yoast-recap/",
     "https://yoast.com/yoast-seo-for-shopify-oct-1-2026/",
