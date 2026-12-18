@@ -375,6 +375,7 @@
     "https://blog.google/innovation-and-ai/products/gemini-app/household-chores-tips/",
     "https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/",
     "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/",
+    "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
     "https://blog.google/innovation-and-ai/technology/ai/ai-applications-science-people/",
     "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-september-2026/",
     "https://blog.google/innovation-and-ai/technology/ai/ai-for-every-language/",
@@ -455,6 +456,7 @@
     "https://research.google/blog/earth-ais-planetary-geospatial-foundation-models-for-global-public-health/",
     "https://research.google/blog/empowering-frontline-maternal-care-with-ai-assisted-ultrasound/",
     "https://research.google/blog/how-diffusion-controller-unifies-and-simplifies-ai-image-generation/",
+    "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
     "https://research.google/blog/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/",
     "https://research.google/blog/putting-earth-ai-to-work-geospatial-agents-for-our-planets-biggest-challenges/",
     "https://research.google/blog/research-2026-10-ways-were-amplifying-human-ingenuity/",
@@ -740,6 +742,7 @@
     "https://www.searchenginejournal.com/tiktok-search-ads-are-becoming-real-search-advertising/596016/",
     "https://www.searchenginejournal.com/trust-as-a-conversion-lever-how-to-test-credibility-in-a-regulated-industry/589232/",
     "https://www.searchenginejournal.com/updraftplus-wordpress-plugin-security-breach-enables-backdoor-attacks/593909/",
+    "https://www.searchenginejournal.com/us-state-of-publishing-nov-2026-search-isnt-dead-yet/601746/",
     "https://www.searchenginejournal.com/using-ai-to-assist-with-seo-work-not-replace-the-worker/591045/",
     "https://www.searchenginejournal.com/using-local-ai-compute-to-reduce-reliance-on-frontier-models/591047/",
     "https://www.searchenginejournal.com/visibility-gets-you-on-the-list-evidence-helps-you-stay-there/592127/",
@@ -782,6 +785,7 @@
     "https://www.seerinteractive.com/insights/competitive-analysis-for-paid-media-find-the-broken-stage",
     "https://www.seerinteractive.com/insights/gpt-5.5-vs-gpt-5.6-luna",
     "https://www.seerinteractive.com/insights/saas-marketers-promote-your-claude-or-codex-connectors",
+    "https://www.seerinteractive.com/insights/technical-seo-mcp",
     "https://www.semrush.com/blog/aeo-vs-seo/",
     "https://www.semrush.com/blog/ai-citation-outreach/",
     "https://www.semrush.com/blog/ai-overviews-appearing-for-major-brands/",
@@ -958,6 +962,7 @@
     "https://www.seroundtable.com/google-ai-mode-continue-with-this-search-42475.html",
     "https://www.seroundtable.com/google-ai-mode-drops-gemini-label-42540.html",
     "https://www.seroundtable.com/google-ai-mode-gemini-4-argon-42289.html",
+    "https://www.seroundtable.com/google-ai-mode-gemini-helium-42798.html",
     "https://www.seroundtable.com/google-ai-mode-home-services-booking-42459.html",
     "https://www.seroundtable.com/google-ai-mode-images-ask-a-follow-up-42622.html",
     "https://www.seroundtable.com/google-ai-mode-left-sidebar-42298.html",
@@ -1233,17 +1238,19 @@
     "https://yoast.com/yoast-seo-oct-13-2026/",
     "https://yoast.com/yoast-seo-oct-27-2026/",
     "https://yoast.com/yoast-seo-sept-29-2026/",
-    "https://yoast.com/yoast-vs-all-in-one-seo/"
+    "https://yoast.com/yoast-vs-all-in-one-seo/",
+    "tag:status.search.google.com,2026:feed:AXrqxXXdtSjj3672ux7X.96KevMjXiPR7jAZ4G6Aa",
+    "tag:status.search.google.com,2026:feed:AXrqxXXdtSjj3672ux7X.S1iBgavSZebL6YX8KdwE"
   ],
   "standing_focus": [
+    "December 2026 core update is fully resolved as of Dec 18 \u2014 audit ranking changes now across all locales and languages.",
+    "Treat AI technical SEO audit outputs as unverified; cross-check flagged issues with a second model or manual review before acting.",
+    "Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.",
+    "Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.",
     "Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.",
-    "Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets \u2014 improves prioritization odds.",
-    "Run an accessibility audit (semantic HTML, alt text, headings, ARIA, keyboard nav) on key templates as dual SEO/accessibility work.",
-    "Build a recurring search test list to catch partners bidding on brand terms in paid ads.",
-    "Use AI-discoverability audit tools as early diagnostics only, not compliance signals; re-audit once community ARD standard finalizes.",
-    "Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data into one interface.",
-    "Audit any content served specifically to AI crawlers/feeds for factual parity with the public site.",
-    "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata."
+    "Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets.",
+    "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata.",
+    "Consider timely, news-cycle-aligned content, since publisher data shows organic traffic still spikes hard around major news events."
   ],
   "standing_focus_updated": "2026-12-18"
 }

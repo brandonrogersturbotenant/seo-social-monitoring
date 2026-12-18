@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
+- December 2026 core update is fully resolved as of Dec 18 — audit ranking changes now across all locales and languages.
+- Treat AI technical SEO audit outputs as unverified; cross-check flagged issues with a second model or manual review before acting.
+- Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.
+- Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.
 - Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.
-- Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets — improves prioritization odds.
-- Run an accessibility audit (semantic HTML, alt text, headings, ARIA, keyboard nav) on key templates as dual SEO/accessibility work.
-- Build a recurring search test list to catch partners bidding on brand terms in paid ads.
-- Use AI-discoverability audit tools as early diagnostics only, not compliance signals; re-audit once community ARD standard finalizes.
-- Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data into one interface.
-- Audit any content served specifically to AI crawlers/feeds for factual parity with the public site.
+- Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets.
 - Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata.
+- Consider timely, news-cycle-aligned content, since publisher data shows organic traffic still spikes hard around major news events.
 
 ## Archive
 
