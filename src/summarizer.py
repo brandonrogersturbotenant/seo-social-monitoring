@@ -8,22 +8,24 @@ import anthropic
 from src.config import get_env, load_sources
 from src.fetcher import Article
 
-# Override with ANTHROPIC_MODEL if needed (default: current Sonnet)
 DEFAULT_MODEL = "claude-sonnet-5"
-MAX_TODAYS_INSIGHTS = 12
-MAX_TOKENS = 8000
-MAX_SNIPPET_CHARS = 280
+MAX_UPDATES = 8
+MAX_STANDING_FOCUS = 8
+MAX_TOKENS = 6000
+MAX_BLURB_CHARS = 420
+MAX_FOCUS_CHARS = 180
 
 
 def _build_prompt(articles: list[Article], brain: dict, *, compact: bool = False) -> str:
     config = load_sources()
     brands = ", ".join(config["brands"])
     today = date.today().strftime("%A, %B %d, %Y")
-    insight_cap = 6 if compact else MAX_TODAYS_INSIGHTS
+    update_cap = 5 if compact else MAX_UPDATES
+    focus_cap = 5 if compact else MAX_STANDING_FOCUS
 
     articles_text = ""
     for i, a in enumerate(articles, 1):
-        summary = a.summary[:280] if compact else a.summary
+        summary = a.summary[:220] if compact else a.summary[:400]
         articles_text += f"""
 --- Article {i} ---
 Source: {a.source}
@@ -33,128 +35,66 @@ Published: {a.published.isoformat()}
 Summary: {summary}
 """
 
-    brain_for_prompt = [
+    standing = brain.get("standing_focus") or []
+    # Compact archive context — titles only so the model can merge/drop into standing focus
+    archive_titles = [t.get("title") for t in brain.get("topics", []) if t.get("title")]
+    brain_context = json.dumps(
         {
-            "id": t.get("id"),
-            "title": t.get("title"),
-            "snippet": (t.get("snippet") or "")[:MAX_SNIPPET_CHARS],
-        }
-        for t in brain.get("topics", [])
-    ]
-    brain_summary = json.dumps(brain_for_prompt, indent=2)
+            "standing_focus": standing[:MAX_STANDING_FOCUS],
+            "archive_topic_titles": archive_titles[:40],
+        },
+        indent=2,
+    )
 
-    return f"""You are an expert SEO analyst preparing a skimmable morning briefing for Brandon, who manages SEO for these rental/property management brands: {brands}.
-
+    return f"""You are Brandon's SEO skim brief writer. Brands: {brands}.
 Today is {today}.
 
-## Your tasks
+Goal: a brief he can finish in under 5 minutes. Ruthlessly short. No essays. No card layouts.
 
-### A) Today's briefing (top of email)
-1. Read EXISTING BRAIN and NEW ARTICLES.
-2. Consolidate into at most {insight_cap} distinct TOPICS (group related coverage; not one card per article).
-3. Prioritize what Brandon can act on this week for the brands above. Skip fluff / product ads.
-4. Cite the best primary source URL per topic (prefer Google/official docs when available).
-5. Mark each topic with brainworthy true/false (see rules below).
-6. For each topic, optionally set brand_angle: one short sentence on why it matters for our portfolio (no need to list every domain).
+## A) Today's updates — one bullet per SOURCE
+Return at most {update_cap} items. ONE item per source (merge that source's stories into one blurb).
+Skip fluff, product ads, and minor noise.
 
-Include BOTH:
-- Actionable work we can do on brand websites (schema, content, CWV, local/GBP, internal linking, AI citation strategy, measurement, crawler policy, etc.)
-- Interesting "cool new feature" / industry FYI items worth knowing today
+Each blurb is MAX 3 short sentences covering: what happened → why it matters → what to do (or "watch only").
+No brand domain names. Under {MAX_BLURB_CHARS} characters.
 
-Also return priorities: up to 3 short strings naming the most important ACTION items from today (what Brandon should do first). Empty list on a quiet day.
+### CRITICAL: Google Search Status
+If Google Search Status has a core/spam/ranking update or incident:
+- It MUST be first in updates
+- Blurb = quick rundown of what Google announced, rollout/completed status, and what to do
+- Prefer the official status.search.google.com URL
 
-### CRITICAL: Google Search Status / core updates
-Articles from "Google Search Status" (status.search.google.com) are highest priority.
-- If ANY core update, spam update, ranking update, or search-system incident is announced or rolling out:
-  - Always include it in todays_insights (do not drop it when capping).
-  - Put it first in priorities.
-  - Topic title like "Google Core Update" / "Google Spam Update" / "Google Search Incident".
-  - Summary MUST give a quick rundown: what Google announced, whether it's rolling out / completed, and what it targets or is planned to do (in plain language).
-  - brainworthy=true; update the brain snippet for that topic.
-  - Prefer the official status.search.google.com URL as the source link.
+## B) Standing focus — the email "brain" (COMPLETE rewrite every run)
+Return a COMPLETE revised standing_focus list of at most {focus_cap} one-liners.
+These are the only brain items in the email — highest-leverage actions, live situations, and research findings worth acting on.
+Rewrite/merge/drop from the existing standing_focus + today's news + archive titles.
+Each line under {MAX_FOCUS_CHARS} chars. No dates as prefixes. No brand domains.
+Do NOT return 50 topics. Do NOT use multi-bullet mini-essays.
 
-### B) Brain updates — INCREMENTAL, ONE SNIPPET PER TOPIC
-The brain is a durable playbook of bite-sized notes Brandon can skim later.
-Each topic is ONE short snippet (1–2 sentences, under {MAX_SNIPPET_CHARS} chars) — NOT a bullet list.
-
-Return ONLY topics that are NEW or materially CHANGED today (brainworthy=true).
-Do NOT re-emit the full brain. Unmentioned existing topics are kept as-is.
-Use drop_topic_ids only to remove topics that are no longer useful.
-
-When updating an existing topic:
-- Rewrite the snippet so it absorbs the new info and improves clarity.
-- Do NOT append history, dated notes, or extra bullets.
-- The snippet should get sharper over time, not longer.
-
-Snippet style:
-- Punchy, actionable or situationally useful.
-- No brand domain names.
-- No dates like "Sep 2026:" prefixes.
-- Good: "Hold off blocking AI bots until first-party logs prove referral theft — CDN toggles often exempt Googlebot and won't cover Bing until early 2027."
-- Bad: multi-bullet chronicles or long "Source says..." dumps.
-
-### brainworthy rules
-Set brainworthy=true when the topic implies durable work or ongoing situational awareness on our sites, e.g.:
-- audits, tests, content/structure changes, schema, CWV, local/GBP ops, measurement/KPI changes, crawler/CDN policy, citation/AEO strategy
-- Google core/spam/ranking updates (always)
-
-Set brainworthy=false when it's mainly a cool feature with nothing clear to track or implement yet.
-
-FYI items still appear in todays_insights — they just must NOT appear in brain_updates.
-
-## Topic title rules (today + brain)
-Short sortable labels: "Schema", "AI Citations", "Google Core Update", "AI Overviews", "Local SEO / GBP", "GSC Reporting", "AI Crawler Access".
-NOT long article headlines.
-
-## Today's action item rules
-- High-level projects, audits, or concepts to test (or empty list for pure awareness items)
-- No brand domain names
-- 1–3 concise action items per topic when brainworthy; optional/empty for FYI
-
-## Response format
-
-Return ONLY valid JSON (no markdown fences). Keep it compact — stay well under output limits:
+## Response format — ONLY valid JSON, no markdown fences
 {{
-  "priorities": ["Most important action for today", "..."],
-  "todays_insights": [
+  "updates": [
     {{
-      "type": "new" | "update",
-      "topic": "Short Topic Title",
-      "summary": "1-2 sentence summary of what changed or was learned.",
-      "action_items": ["...", "..."],
-      "brand_angle": "Optional one-liner on portfolio relevance.",
       "source": "Source name",
-      "url": "https://article-url",
-      "brainworthy": true
+      "url": "https://best-link",
+      "blurb": "What happened. Why it matters. What to do."
     }}
   ],
-  "brain_updates": {{
-    "topics": [
-      {{
-        "id": "kebab-case-slug",
-        "title": "Short Topic Title",
-        "snippet": "One improved 1-2 sentence bite-sized note (under {MAX_SNIPPET_CHARS} chars). Replaces the prior snippet."
-      }}
-    ],
-    "drop_topic_ids": ["optional-ids-to-remove"]
-  }},
-  "no_news_summary": "If nothing worth reporting today, a brief note."
+  "standing_focus": [
+    "One-liner standing note (complete revised list, max {focus_cap})"
+  ],
+  "no_news_summary": "Only if updates is empty — one quiet-day sentence."
 }}
 
-todays_insights: at most {insight_cap} topics (Google Status updates always included first). Prefer ACTION over FYI when capping.
-brain_updates.topics: ONLY new/changed brainworthy topics (often 0–5). Each has one snippet. Never dump the full brain.
-
-## EXISTING BRAIN
-{brain_summary if brain_summary.strip() != "[]" else "Empty — this is the first run."}
+## EXISTING BRAIN CONTEXT
+{brain_context}
 
 ## NEW ARTICLES
-{articles_text if articles_text.strip() else "No new articles found — return empty todays_insights and empty brain_updates unless a brain topic should be dropped."}
+{articles_text if articles_text.strip() else "No new articles — revise standing_focus only; updates may be empty."}
 """
 
 
 def generate_briefing(articles: list[Article], brain: dict) -> dict:
-    # Always call Claude so new articles become insights / brain updates,
-    # even on quiet news days (empty insights + empty updates is fine).
     client_kwargs = {"api_key": get_env("ANTHROPIC_API_KEY")}
     workspace_id = get_env("ANTHROPIC_WORKSPACE_ID", "")
     if workspace_id:
@@ -167,7 +107,6 @@ def generate_briefing(articles: list[Article], brain: dict) -> dict:
         return _call_and_parse(client, model, articles, brain, compact=False)
     except RuntimeError as first_exc:
         msg = str(first_exc).lower()
-        # Don't retry config/billing failures — only truncated/invalid JSON.
         if any(
             s in msg
             for s in ("model not found", "credit balance", "workspace id", "missing required")
@@ -235,26 +174,91 @@ def _call_and_parse(
     if not isinstance(data, dict):
         raise RuntimeError("Claude JSON root must be an object.")
 
-    insights = data.get("todays_insights") or []
-    if not isinstance(insights, list):
-        insights = []
-    data["todays_insights"] = insights[:MAX_TODAYS_INSIGHTS]
+    return _normalize_briefing(data)
 
-    if "priorities" not in data or not isinstance(data.get("priorities"), list):
-        data["priorities"] = [
-            i.get("topic")
-            for i in data["todays_insights"]
-            if i.get("brainworthy", True) and i.get("topic")
-        ][:3]
 
-    if "brain_updates" not in data or not isinstance(data.get("brain_updates"), dict):
-        data["brain_updates"] = {"topics": [], "drop_topic_ids": []}
+def _normalize_briefing(data: dict) -> dict:
+    """Normalize new skim schema; also accept legacy todays_insights shape."""
+    updates = data.get("updates")
+    if not isinstance(updates, list):
+        # Legacy fallback
+        legacy = data.get("todays_insights") or []
+        updates = []
+        for item in legacy:
+            if not isinstance(item, dict):
+                continue
+            parts = [
+                item.get("summary") or item.get("detail") or "",
+                item.get("brand_angle") or "",
+            ]
+            actions = item.get("action_items") or []
+            if actions:
+                parts.append(" ".join(str(a) for a in actions[:2]))
+            blurb = " ".join(p.strip() for p in parts if p and str(p).strip())
+            updates.append(
+                {
+                    "source": item.get("source") or item.get("topic") or "Source",
+                    "url": item.get("url") or "#",
+                    "blurb": blurb[:MAX_BLURB_CHARS],
+                }
+            )
 
-    return data
+    cleaned_updates = []
+    seen_sources: set[str] = set()
+    for item in updates:
+        if not isinstance(item, dict):
+            continue
+        source = str(item.get("source") or "").strip() or "Source"
+        source_key = source.lower()
+        if source_key in seen_sources:
+            continue
+        seen_sources.add(source_key)
+        blurb = str(item.get("blurb") or item.get("summary") or "").strip()
+        if not blurb:
+            continue
+        cleaned_updates.append(
+            {
+                "source": source,
+                "url": str(item.get("url") or "#").strip() or "#",
+                "blurb": blurb[:MAX_BLURB_CHARS],
+            }
+        )
+        if len(cleaned_updates) >= MAX_UPDATES:
+            break
+
+    focus = data.get("standing_focus")
+    if not isinstance(focus, list):
+        # Legacy: pull from brain_updates topics / priorities
+        focus = []
+        for p in data.get("priorities") or []:
+            if p:
+                focus.append(str(p))
+        for t in (data.get("brain_updates") or {}).get("topics") or []:
+            snip = (t.get("snippet") if isinstance(t, dict) else None) or ""
+            if snip:
+                focus.append(str(snip))
+
+    cleaned_focus = []
+    for line in focus:
+        text = str(line).strip()
+        if not text:
+            continue
+        cleaned_focus.append(text[:MAX_FOCUS_CHARS])
+        if len(cleaned_focus) >= MAX_STANDING_FOCUS:
+            break
+
+    return {
+        "updates": cleaned_updates,
+        "standing_focus": cleaned_focus,
+        "no_news_summary": data.get("no_news_summary") or "",
+        # Keep empty legacy keys so older callers don't break
+        "todays_insights": [],
+        "priorities": [],
+        "brain_updates": {"topics": [], "drop_topic_ids": []},
+    }
 
 
 def _extract_text(response) -> str:
-    """Pull the assistant text from a Messages response (skip thinking blocks)."""
     parts = []
     for block in response.content:
         if getattr(block, "type", None) == "text":

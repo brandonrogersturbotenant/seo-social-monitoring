@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 
 from src.brain import (
-    apply_brain_updates,
+    apply_standing_focus,
     filter_unprocessed,
     load_brain,
     mark_processed,
@@ -30,7 +30,6 @@ def _github_run_url() -> str | None:
 def run() -> None:
     print("SEO Morning Brief — starting run\n")
 
-    # 1. Fetch articles from last 24 hours
     print("1. Fetching RSS feeds (last 24h)...")
     articles = fetch_recent_articles(hours=24)
     by_source = Counter(a.source for a in articles)
@@ -38,31 +37,25 @@ def run() -> None:
     if by_source:
         print("   By source: " + ", ".join(f"{k}={v}" for k, v in sorted(by_source.items())))
 
-    # 2. Load brain and filter already-processed
     brain = load_brain()
     new_articles = filter_unprocessed(articles, brain)
     print(f"   {len(new_articles)} are new (not previously processed)")
 
-    # 3. Diversify across sources, then generate briefing
-    print("\n2. Generating briefing with Claude...")
+    print("\n2. Generating skim briefing with Claude...")
     articles_to_process = diversify_articles(new_articles)
     briefing = generate_briefing(articles_to_process, brain)
-    insights = briefing.get("todays_insights", [])
-    actionable = sum(1 for i in insights if i.get("brainworthy", True))
-    fyi = len(insights) - actionable
-    print(f"   {len(insights)} topics ({actionable} actionable → brain, {fyi} FYI only)")
-    priorities = briefing.get("priorities") or []
-    if priorities:
-        print("   Priorities: " + " | ".join(str(p) for p in priorities[:3]))
+    updates = briefing.get("updates") or []
+    focus = briefing.get("standing_focus") or []
+    print(f"   {len(updates)} source updates · {len(focus)} standing focus lines")
+    if updates:
+        print("   Sources: " + ", ".join(u.get("source", "?") for u in updates))
 
-    # 4. Update brain (incremental — only new/changed actionable topics)
-    print("\n3. Updating brain...")
-    apply_brain_updates(brain, briefing.get("brain_updates", {}))
+    print("\n3. Updating standing focus...")
+    apply_standing_focus(brain, focus)
     mark_processed(brain, [a.url for a in articles_to_process])
     save_brain(brain)
-    print(f"   Brain now has {len(brain.get('topics', []))} actionable topics")
+    print(f"   Standing focus now has {len(brain.get('standing_focus') or [])} items")
 
-    # 5. Send email
     print("\n4. Sending email...")
     send_briefing(briefing, brain)
 

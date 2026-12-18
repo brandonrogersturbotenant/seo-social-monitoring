@@ -66,21 +66,16 @@ rss_feeds:
 
 ## Email + brain format
 
-**Do this today** — up to 3 priorities at the top of the email (and in the subject line).
+Built for an under-5-minute skim:
 
-**Today's sections** (ACTION first, then FYI; 2px black border per topic):
-- Topic Title — tagged **ACTION** (goes to brain) or **FYI** (email only)
-  - Summary (1–2 sentences)
-  - Why it matters (optional portfolio angle)
-  - Action Items (1–3 high-level projects/audits/tests — no brand domains named)
-  - Source (linked)
+**Today's updates** — flat bullets, max ~8, **one per source**:
+- **Source** — What happened. Why it matters. What to do. (≤3 sentences)
 
-**Running Brain** (incremental — one evolving snippet per topic):
-- **Topic Title** — one short bite-sized note (1–2 sentences)
-- New info **rewrites that snippet in place** so it gets sharper over time, not longer
-- Cool new features / awareness items stay in Today's section only — they are not added to the brain
+**Standing focus** — max **8 one-liners** rewritten each run (highest-leverage actions / live situations / research worth acting on). Not a 50-topic essay.
 
-**Google Search Status** (`status.search.google.com`) is pinned: core/spam/ranking updates always surface first with a quick rundown of what Google announced, and the subject line flags them.
+**Archive** — deeper topic notes live in [`brain/LEARNINGS.md`](brain/LEARNINGS.md) on GitHub (linked from the email footer), not in the daily email.
+
+**Google Search Status** is pinned: core/spam/ranking updates always surface first with a quick rundown, and the subject line flags them.
 
 If the run fails, you get a **failure alert email** with the actual error (not just GitHub's generic "all jobs failed" notice).
 
