@@ -15,6 +15,8 @@ from src.config import load_sources
 # high-volume publishers (SER, SEJ) don't crowd out quieter sources.
 MAX_PER_SOURCE = 15
 MAX_ARTICLES_PER_RUN = 100
+# Always include every recent item from these feeds before round-robin fill
+PRIORITY_SOURCES = frozenset({"Google Search Status"})
 
 
 @dataclass
@@ -120,7 +122,20 @@ def diversify_articles(
     selected_urls: set[str] = set()
     per_source_counts: dict[str, int] = defaultdict(int)
 
-    # Pass 1: one newest article per source
+    # Pass 0: pin priority feeds (e.g. Google Search Status / core updates)
+    for source in sorted(PRIORITY_SOURCES):
+        for article in by_source.get(source, []):
+            if len(selected) >= max_total:
+                break
+            if per_source_counts[source] >= max_per_source:
+                break
+            if article.url in selected_urls:
+                continue
+            selected.append(article)
+            selected_urls.add(article.url)
+            per_source_counts[source] += 1
+
+    # Pass 1: one newest article per remaining source
     sources_by_newest = sorted(
         by_source.keys(),
         key=lambda s: by_source[s][0].published,
@@ -129,7 +144,11 @@ def diversify_articles(
     for source in sources_by_newest:
         if len(selected) >= max_total:
             break
+        if source in PRIORITY_SOURCES and per_source_counts[source]:
+            continue
         article = by_source[source][0]
+        if article.url in selected_urls:
+            continue
         selected.append(article)
         selected_urls.add(article.url)
         per_source_counts[source] = 1

@@ -1,15 +1,15 @@
 # SEO Social Monitoring
 
-Automated weekday SEO morning briefings. Crawls RSS feeds from top SEO sources, compares against a running knowledge brain, and emails actionable insights by 8 AM Mountain Time.
+Automated daily SEO morning briefings. Crawls RSS feeds from top SEO sources (including Google Search Status for core updates), compares against a running knowledge brain, and emails actionable insights by 8 AM Mountain Time.
 
 ## How it works
 
 ```
-6:00 AM MT (weekdays)  →  Fetch RSS feeds (last 24h)
-                       →  Load brain, skip already-processed URLs
-                       →  Claude summarizes + deduplicates against brain
-                       →  Update brain repository
-                       →  Email briefing via Resend
+6:00 AM MT (daily)  →  Fetch RSS feeds (last 24h; Google Status pinned)
+                    →  Load brain, skip already-processed URLs
+                    →  Claude summarizes + deduplicates against brain
+                    →  Update brain snippets in place
+                    →  Email briefing via Resend
 ```
 
 ## Setup
@@ -52,7 +52,7 @@ After adding secrets, go to **Actions** → **SEO Morning Brief** → **Run work
 
 ### 4. Automatic schedule
 
-Runs every weekday at **6:00 AM Mountain Time**. Email typically arrives within a few minutes.
+Runs **every day** at **6:00 AM Mountain Time** (including weekends, so Google core updates aren't missed until Monday). Email typically arrives within a few minutes.
 
 ## Managing sources
 
@@ -66,17 +66,23 @@ rss_feeds:
 
 ## Email + brain format
 
-**Today's section** (skimmable, numbered, 2px black border per topic):
+**Do this today** — up to 3 priorities at the top of the email (and in the subject line).
+
+**Today's sections** (ACTION first, then FYI; 2px black border per topic):
 - Topic Title — tagged **ACTION** (goes to brain) or **FYI** (email only)
   - Summary (1–2 sentences)
+  - Why it matters (optional portfolio angle)
   - Action Items (1–3 high-level projects/audits/tests — no brand domains named)
   - Source (linked)
 
-**Running Brain** (revised each run — actionable website work only):
-- Topic Title
-  - 2–5 punchy action-oriented bullets
+**Running Brain** (incremental — one evolving snippet per topic):
+- **Topic Title** — one short bite-sized note (1–2 sentences)
+- New info **rewrites that snippet in place** so it gets sharper over time, not longer
 - Cool new features / awareness items stay in Today's section only — they are not added to the brain
-- New info **updates existing bullets in place** instead of appending dated notes
+
+**Google Search Status** (`status.search.google.com`) is pinned: core/spam/ranking updates always surface first with a quick rundown of what Google announced, and the subject line flags them.
+
+If the run fails, you get a **failure alert email** with the actual error (not just GitHub's generic "all jobs failed" notice).
 
 ## Source diversity
 
@@ -98,5 +104,5 @@ src/
   brain.py              ← brain read/write/dedup
   emailer.py            ← Resend delivery
   main.py               ← pipeline orchestrator
-.github/workflows/      ← weekday cron schedule
+.github/workflows/      ← daily cron schedule
 ```

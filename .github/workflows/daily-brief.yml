@@ -2,7 +2,8 @@ name: SEO Morning Brief
 
 on:
   schedule:
-    - cron: "0 6 * * 1-5"
+    # Daily incl. weekends — core updates can ship any day
+    - cron: "0 6 * * *"
       timezone: America/Denver
   workflow_dispatch:
 

@@ -2,7 +2,8 @@ schedule:
   timezone: America/Denver
   crawl_at: "06:00"
   email_by: "08:00"
-  weekdays_only: true
+  # Daily (incl. weekends) so Google core/spam updates aren't missed until Monday
+  weekdays_only: false
 
 delivery:
   email: brandon.rogers@turbotenant.com
@@ -74,6 +75,9 @@ rss_feeds:
     url: https://aioseo.com/feed/
 
   # --- Google / Bing / web platform (docs + product) ---
+  # Official Google Search status (core updates, spam updates, outages) — always prioritize
+  - name: Google Search Status
+    url: https://status.search.google.com/en/feed.atom
   - name: Google Search Central
     url: https://feeds.feedburner.com/blogspot/amDG
   - name: Google Search Blog

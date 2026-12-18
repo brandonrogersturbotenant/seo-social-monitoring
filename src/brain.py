@@ -4,7 +4,7 @@ from datetime import date
 
 from src.config import BRAIN_PATH, LEARNINGS_PATH
 
-MAX_ACTION_ITEMS = 5
+MAX_SNIPPET_CHARS = 280
 
 
 def load_brain() -> dict:
@@ -16,13 +16,30 @@ def load_brain() -> dict:
     return {"version": 1, "topics": [], "processed_urls": []}
 
 
+def _coerce_snippet(topic: dict) -> str:
+    """Prefer snippet; fall back to legacy action_items/bullets."""
+    snippet = (topic.get("snippet") or "").strip()
+    if snippet:
+        return snippet[:MAX_SNIPPET_CHARS]
+
+    items = topic.get("action_items") or topic.get("bullets") or []
+    for item in items:
+        text = str(item).strip()
+        if text:
+            return text[:MAX_SNIPPET_CHARS]
+    return ""
+
+
 def _normalize_topics(brain: dict) -> None:
-    """Migrate legacy `bullets` into `action_items` and drop unused fields."""
+    """Migrate legacy multi-bullet topics into a single evolving snippet."""
     for topic in brain.get("topics", []):
-        if "action_items" not in topic:
-            topic["action_items"] = topic.pop("bullets", [])
+        snippet = _coerce_snippet(topic)
+        if snippet:
+            topic["snippet"] = snippet
         else:
-            topic.pop("bullets", None)
+            topic.pop("snippet", None)
+        topic.pop("action_items", None)
+        topic.pop("bullets", None)
         topic.pop("sources", None)
         topic.pop("relevance_to_brands", None)
 
@@ -53,48 +70,62 @@ def _slugify(text: str) -> str:
 
 
 def apply_brain_updates(brain: dict, updates: dict) -> None:
-    """Replace the brain with Claude's revised actionable playbook.
+    """Merge Claude's incremental brain updates into the playbook.
 
-    Each run returns the complete revised brain for topics worth keeping.
-    We replace action_items (and the topic set) rather than appending forever.
-    Topics Claude omits are dropped — used to prune non-actionable FYI residue.
+    Each run returns only NEW/CHANGED topics plus optional drop_topic_ids.
+    Unmentioned topics are kept. Updated topics replace their snippet in place
+    so the brain improves over time without growing into bullet lists.
     """
     today = date.today().isoformat()
     revised_topics = updates.get("topics") or []
-    if not revised_topics:
-        # No revision payload — leave brain unchanged
+    drop_ids = {str(i) for i in (updates.get("drop_topic_ids") or []) if i}
+    if not revised_topics and not drop_ids:
         return
 
-    new_topics = []
+    by_id: dict[str, dict] = {}
+    for topic in brain.get("topics", []):
+        topic_id = topic.get("id") or _slugify(topic.get("title", "topic"))
+        if topic_id in drop_ids:
+            continue
+        by_id[topic_id] = topic
+
     for topic_update in revised_topics:
         topic_id = topic_update.get("id") or _slugify(topic_update.get("title", "topic"))
-        items = [
-            i.strip()
-            for i in (topic_update.get("action_items") or topic_update.get("bullets") or [])
-            if i and str(i).strip()
-        ][:MAX_ACTION_ITEMS]
-        if not items:
+        if topic_id in drop_ids:
             continue
 
-        new_topics.append(
-            {
-                "id": topic_id,
-                "title": topic_update.get("title") or topic_id,
-                "action_items": items,
-                "last_updated": today,
-            }
-        )
+        snippet = (topic_update.get("snippet") or "").strip()
+        if not snippet:
+            # Accept legacy action_items from an older prompt shape
+            items = topic_update.get("action_items") or topic_update.get("bullets") or []
+            for item in items:
+                text = str(item).strip()
+                if text:
+                    snippet = text
+                    break
+        if not snippet:
+            continue
+
+        by_id[topic_id] = {
+            "id": topic_id,
+            "title": topic_update.get("title") or topic_id,
+            "snippet": snippet[:MAX_SNIPPET_CHARS],
+            "last_updated": today,
+        }
 
     brain["topics"] = sorted(
-        new_topics,
+        by_id.values(),
         key=lambda t: (t.get("title") or "").lower(),
     )
+    _normalize_topics(brain)
+
 
 def _generate_learnings_md(brain: dict) -> None:
     LEARNINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# SEO Brain — Running Learnings\n"]
     lines.append(
-        "Condensed action playbook. Revised each morning — bullets are updated in place, not appended forever.\n"
+        "Bite-sized playbook. Each topic is one evolving snippet — rewritten "
+        "in place when new info arrives, not a growing bullet list.\n"
     )
 
     topics = sorted(brain.get("topics", []), key=lambda t: (t.get("title") or "").lower())
@@ -103,12 +134,11 @@ def _generate_learnings_md(brain: dict) -> None:
     else:
         for topic in topics:
             lines.append(f"## {topic['title']}\n")
-            items = topic.get("action_items") or []
-            if not items:
-                lines.append("- _(no action items yet)_")
+            snippet = _coerce_snippet(topic)
+            if snippet:
+                lines.append(f"{snippet}\n")
             else:
-                for item in items:
-                    lines.append(f"- {item}")
+                lines.append("_(empty)_")
             lines.append("")
 
     LEARNINGS_PATH.write_text("\n".join(lines))
