@@ -464,6 +464,7 @@
     "https://research.google/blog/toolgrad-efficient-tool-use-dataset-generation-with-textual-gradients/",
     "https://research.google/blog/toward-provably-private-learning-from-federated-data/",
     "https://research.google/blog/using-wearables-to-enable-cardiovascular-kidney-metabolic-ckm-risk-profiling-for-personalized-coaching/",
+    "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
     "https://seranking.com/blog/ahrefs-alternatives/",
     "https://seranking.com/blog/ai-content-refresh-workflow/",
     "https://seranking.com/blog/find-all-pages-on-a-website/",
@@ -723,6 +724,7 @@
     "https://www.searchenginejournal.com/sej-webinar-recap-1ff80c9968b8/590978/",
     "https://www.searchenginejournal.com/sej-webinar-recap-c252a32e4209/592892/",
     "https://www.searchenginejournal.com/selling-on-chatgpt-how-brands-are-driving-revenue-through-ads-geo-webinar/589430/",
+    "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
     "https://www.searchenginejournal.com/serps-stop-being-the-default-between-2028-2030/592619/",
     "https://www.searchenginejournal.com/shopify-ai-agent-knowledge-base-admin/594551/",
     "https://www.searchenginejournal.com/shopify-ceo-ai-slop-grenades-coworkers/590292/",
@@ -1243,14 +1245,14 @@
     "tag:status.search.google.com,2026:feed:AXrqxXXdtSjj3672ux7X.S1iBgavSZebL6YX8KdwE"
   ],
   "standing_focus": [
-    "December 2026 core update is fully resolved as of Dec 18 \u2014 audit ranking changes now across all locales and languages.",
-    "Treat AI technical SEO audit outputs as unverified; cross-check flagged issues with a second model or manual review before acting.",
-    "Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.",
+    "December 2026 core update is fully resolved as of Dec 18 across all locales \u2014 audit ranking swings now, and prep for January's already-announced core update.",
+    "Treat AI technical SEO audit outputs as unverified; agencies are catching real hallucinated findings (e.g., false mass mobile errors) \u2014 cross-check with a second model or manual re",
     "Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.",
+    "Check GA4's new AI search click report and confirm rank-tracking tools aren't broken by sign-in walls.",
+    "Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.",
+    "Watch EU search data-sharing mandate developments \u2014 Google is publicly pushing back on privacy grounds, with possible international SEO implications.",
     "Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.",
-    "Reframe technical SEO fixes as bundled, sprint-ready projects pitched to dev teams rather than one-off tickets.",
-    "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata.",
-    "Consider timely, news-cycle-aligned content, since publisher data shows organic traffic still spikes hard around major news events."
+    "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata."
   ],
-  "standing_focus_updated": "2026-12-18"
+  "standing_focus_updated": "2026-12-19"
 }
