@@ -598,6 +598,7 @@
     "https://www.searchenginejournal.com/google-business-profile-vs-chatgpt-business-hub-what-changes/597852/",
     "https://www.searchenginejournal.com/google-ceo-sundar-pichai-views-search-absorbed-into-agentic-layer/593923/",
     "https://www.searchenginejournal.com/google-changed-its-helpful-content-guidelines-to-emphasize-good-main-content/591943/",
+    "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
     "https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/591829/",
     "https://www.searchenginejournal.com/google-crawls-raw-and-encoded-bracket-urls-separately/593765/",
     "https://www.searchenginejournal.com/google-december-2026-core-update-complete/602140/",
@@ -1245,14 +1246,14 @@
     "tag:status.search.google.com,2026:feed:AXrqxXXdtSjj3672ux7X.S1iBgavSZebL6YX8KdwE"
   ],
   "standing_focus": [
-    "December 2026 core update is fully resolved as of Dec 18 across all locales \u2014 audit ranking swings now, and prep for January's already-announced core update.",
-    "Treat AI technical SEO audit outputs as unverified; agencies are catching real hallucinated findings (e.g., false mass mobile errors) \u2014 cross-check with a second model or manual re",
+    "December 2026 core update is fully RESOLVED (Dec 18) \u2014 audit ranking swings now and prep for the already-announced January core update.",
+    "Markdown pages + llms.txt are being pushed by Google Cloud for AI crawlers, but no proof yet they boost AI citations \u2014 low-priority test only.",
+    "Treat AI technical SEO audit outputs as unverified; agencies are catching hallucinated findings \u2014 cross-check with a second model or manual review.",
     "Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.",
     "Check GA4's new AI search click report and confirm rank-tracking tools aren't broken by sign-in walls.",
     "Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.",
     "Watch EU search data-sharing mandate developments \u2014 Google is publicly pushing back on privacy grounds, with possible international SEO implications.",
-    "Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.",
     "Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata."
   ],
-  "standing_focus_updated": "2026-12-19"
+  "standing_focus_updated": "2026-12-20"
 }

@@ -4,13 +4,13 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- December 2026 core update is fully resolved as of Dec 18 across all locales — audit ranking swings now, and prep for January's already-announced core update.
-- Treat AI technical SEO audit outputs as unverified; agencies are catching real hallucinated findings (e.g., false mass mobile errors) — cross-check with a second model or manual re
+- December 2026 core update is fully RESOLVED (Dec 18) — audit ranking swings now and prep for the already-announced January core update.
+- Markdown pages + llms.txt are being pushed by Google Cloud for AI crawlers, but no proof yet they boost AI citations — low-priority test only.
+- Treat AI technical SEO audit outputs as unverified; agencies are catching hallucinated findings — cross-check with a second model or manual review.
 - Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.
 - Check GA4's new AI search click report and confirm rank-tracking tools aren't broken by sign-in walls.
 - Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.
 - Watch EU search data-sharing mandate developments — Google is publicly pushing back on privacy grounds, with possible international SEO implications.
-- Prioritize original content/data assets, quality, and backlinks over marginal technical fixes on already-healthy sites.
 - Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata.
 
 ## Archive
