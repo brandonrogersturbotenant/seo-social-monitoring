@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- December 2026 core update is fully RESOLVED (Dec 18) — audit ranking swings now and prep for the already-announced January core update.
-- Markdown pages + llms.txt are being pushed by Google Cloud for AI crawlers, but no proof yet they boost AI citations — low-priority test only.
+- Hidden/gated content (pop-ups, accordions) may be suppressing AI citations — surface key facts in visible HTML and test citation lift.
+- Google's markdown/llms.txt guidance is contradictory and unsettled — low-priority test only, don't restructure sites around it.
+- AI engines churn cited sources far more than cited brands — track brand-level AI visibility over single-URL citation rank.
+- New Search Console API exposes AI Overviews/AI Mode clicks — pipe into CLI/agent tooling to cut reporting token costs.
+- January 2027 core update is already announced — use the resolved December update's ranking swings to prep now.
+- Google keeps blaming web content for AI Overview quality failures (race-based answer, second incident) — expect quiet patches, not policy change.
 - Treat AI technical SEO audit outputs as unverified; agencies are catching hallucinated findings — cross-check with a second model or manual review.
-- Pilot MCP-based agentic SEO tools to unify rank, GSC, and AI-citation data, and to auto-verify AI audit findings.
-- Check GA4's new AI search click report and confirm rank-tracking tools aren't broken by sign-in walls.
-- Monitor AI Mode visibility and citations after the Gemini Helium model upgrade for subscribers.
-- Watch EU search data-sharing mandate developments — Google is publicly pushing back on privacy grounds, with possible international SEO implications.
-- Mandate human editorial review gates for all AI-assisted content, including titles, alt text, and metadata.
+- Direct traffic numbers are likely inflated by untracked link clicks per Google — don't overweight direct traffic as a brand-strength signal.
 
 ## Archive
 
