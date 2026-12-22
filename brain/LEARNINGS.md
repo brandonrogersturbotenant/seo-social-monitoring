@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
+- No active Google Search Status incident today; recent holiday-period updates are still causing volatile ranking swings across sites — audit GSC trends now before January's core upd
+- Google openly says AI Overviews can reflect the web's slant and that LLMs "aren't great" at some questions — expect continued quality patches, not a policy fix.
+- Treat AI mention/visibility counts as a vanity metric — tie AI citation tracking to verifiable actions (calls, bookings, conversions), not mention volume.
+- AI shopping/recommendation results vary significantly by assistant (Gemini vs ChatGPT vs AI Overviews) — optimize per-engine, not generically.
+- Google testing in-answer ads inside AI Overviews/AI Mode — monitor rollout since it will compress organic visibility in AI surfaces.
+- New Search Console MCP (leaked) plus existing AI-click API are changing how agent tools access GSC data — prep for agent-based reporting workflows.
+- Google Analytics AI assistant now cross-references Trends data — use it to distinguish real ranking drops from seasonal/category demand dips.
 - Hidden/gated content (pop-ups, accordions) may be suppressing AI citations — surface key facts in visible HTML and test citation lift.
-- Google's markdown/llms.txt guidance is contradictory and unsettled — low-priority test only, don't restructure sites around it.
-- AI engines churn cited sources far more than cited brands — track brand-level AI visibility over single-URL citation rank.
-- New Search Console API exposes AI Overviews/AI Mode clicks — pipe into CLI/agent tooling to cut reporting token costs.
-- January 2027 core update is already announced — use the resolved December update's ranking swings to prep now.
-- Google keeps blaming web content for AI Overview quality failures (race-based answer, second incident) — expect quiet patches, not policy change.
-- Treat AI technical SEO audit outputs as unverified; agencies are catching hallucinated findings — cross-check with a second model or manual review.
-- Direct traffic numbers are likely inflated by untracked link clicks per Google — don't overweight direct traffic as a brand-strength signal.
 
 ## Archive
 
