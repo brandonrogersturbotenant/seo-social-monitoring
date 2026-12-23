@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- No active Google Search Status incident today; recent holiday-period updates are still causing volatile ranking swings across sites — audit GSC trends now before January's core upd
-- Google openly says AI Overviews can reflect the web's slant and that LLMs "aren't great" at some questions — expect continued quality patches, not a policy fix.
-- Treat AI mention/visibility counts as a vanity metric — tie AI citation tracking to verifiable actions (calls, bookings, conversions), not mention volume.
-- AI shopping/recommendation results vary significantly by assistant (Gemini vs ChatGPT vs AI Overviews) — optimize per-engine, not generically.
-- Google testing in-answer ads inside AI Overviews/AI Mode — monitor rollout since it will compress organic visibility in AI surfaces.
-- New Search Console MCP (leaked) plus existing AI-click API are changing how agent tools access GSC data — prep for agent-based reporting workflows.
-- Google Analytics AI assistant now cross-references Trends data — use it to distinguish real ranking drops from seasonal/category demand dips.
-- Hidden/gated content (pop-ups, accordions) may be suppressing AI citations — surface key facts in visible HTML and test citation lift.
+- No active Google Search Status incident; December core update visibility shifts (Reddit down, Yelp/YouTube up) still settling — recheck GSC trends by category.
+- Google signaling a new site reputation abuse policy against paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
+- Mueller: content marketing alone won't rank new sites in competitive niches — value must persist beyond the campaign; build durable linkable assets.
+- AI recommendation testing shows prompt results vary by account memory/history — don't trust single-prompt AI visibility checks as ground truth.
+- Undocumented Search Console MCP server confirms agent-based GSC querying is live — start prototyping agent reporting workflows now.
+- Local rankings can look great while AI assistants skip the business entirely — track AI-citation KPIs alongside rank position for local pages.
+- Tie AI mention/visibility tracking to real conversions (calls, bookings), not raw mention counts — vanity metrics are misleading post-personalization.
+- Hidden/gated content (pop-ups, accordions) may suppress AI citations — surface key facts in visible HTML and test citation lift.
 
 ## Archive
 
