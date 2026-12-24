@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- No active Google Search Status incident; December core update visibility shifts (Reddit down, Yelp/YouTube up) still settling — recheck GSC trends by category.
+- No active Google Search Status incident; keep rechecking GSC trends by category as December core update effects settle.
+- AI search ranking is personalized (OpenAI's ChatGPT Search doc confirms memory affects results) — single-prompt AI visibility checks are not ground truth.
+- AI visibility tracking must include sentiment/recommendation quality, not just mention counts — near-identical visibility scores can hide very different brand outcomes.
+- Prompt-injection risk is now a live reputational issue for agent-facing instruction files (llms.txt, AI agent docs) — audit wording so it can't be read as manipulative.
+- Real agent task-testing (e.g., booking/contact flows) surfaces friction invisible to human QA and static readiness checklists — test actual conversion paths with live agents.
 - Google signaling a new site reputation abuse policy against paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
-- Mueller: content marketing alone won't rank new sites in competitive niches — value must persist beyond the campaign; build durable linkable assets.
-- AI recommendation testing shows prompt results vary by account memory/history — don't trust single-prompt AI visibility checks as ground truth.
-- Undocumented Search Console MCP server confirms agent-based GSC querying is live — start prototyping agent reporting workflows now.
-- Local rankings can look great while AI assistants skip the business entirely — track AI-citation KPIs alongside rank position for local pages.
-- Tie AI mention/visibility tracking to real conversions (calls, bookings), not raw mention counts — vanity metrics are misleading post-personalization.
-- Hidden/gated content (pop-ups, accordions) may suppress AI citations — surface key facts in visible HTML and test citation lift.
+- Tie AI mention/visibility tracking to real conversions, not raw mention counts — vanity metrics mislead post-personalization.
+- Gemini can now directly pause campaigns/change budgets in Google Ads — review account permission and confirmation settings before enabling agent control.
 
 ## Archive
 
