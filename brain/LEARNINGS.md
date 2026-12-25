@@ -5,12 +5,12 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 ## Standing focus
 
 - No active Google Search Status incident; keep rechecking GSC trends by category as December core update effects settle.
-- AI search ranking is personalized (OpenAI's ChatGPT Search doc confirms memory affects results) — single-prompt AI visibility checks are not ground truth.
-- AI visibility tracking must include sentiment/recommendation quality, not just mention counts — near-identical visibility scores can hide very different brand outcomes.
-- Prompt-injection risk is now a live reputational issue for agent-facing instruction files (llms.txt, AI agent docs) — audit wording so it can't be read as manipulative.
-- Real agent task-testing (e.g., booking/contact flows) surfaces friction invisible to human QA and static readiness checklists — test actual conversion paths with live agents.
+- Search Console MCP server is unofficial and being taken down again — don't rely on it for production AI-agent workflows.
+- Google flagged thin single-prompt affiliate pages as low-value for indexing — audit AI-generated pillar/listicle pages for real depth.
+- Google research ties AI-answer source trust to entity/tuple relationships, not just backlinks — map who credibly references your brand.
+- OpenAI documented ChatGPT Search ranking factors (relevance, recency, intent) and Memory's effect — test visibility logged-out as a clean baseline.
+- Google reportedly acknowledged AI search reduces click-throughs internally — track citation/brand-lift value alongside raw referral traffic.
 - Google signaling a new site reputation abuse policy against paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
-- Tie AI mention/visibility tracking to real conversions, not raw mention counts — vanity metrics mislead post-personalization.
 - Gemini can now directly pause campaigns/change budgets in Google Ads — review account permission and confirmation settings before enabling agent control.
 
 ## Archive
