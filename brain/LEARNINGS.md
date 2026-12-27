@@ -5,7 +5,7 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 ## Standing focus
 
 - No active Google Search Status incident; keep rechecking GSC trends by category as December core update effects settle.
-- Search Console MCP server is unofficial and being taken down again — don't rely on it for production AI-agent workflows.
+- Search Console MCP server is unofficial and being taken down — don't rely on it for production AI-agent workflows.
 - Google flagged thin single-prompt affiliate pages as low-value for indexing — audit AI-generated pillar/listicle pages for real depth.
 - Google research ties AI-answer source trust to entity/tuple relationships, not just backlinks — map who credibly references your brand.
 - OpenAI documented ChatGPT Search ranking factors (relevance, recency, intent) and Memory's effect — test visibility logged-out as a clean baseline.

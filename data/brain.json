@@ -1355,7 +1355,7 @@
   ],
   "standing_focus": [
     "No active Google Search Status incident; keep rechecking GSC trends by category as December core update effects settle.",
-    "Search Console MCP server is unofficial and being taken down again \u2014 don't rely on it for production AI-agent workflows.",
+    "Search Console MCP server is unofficial and being taken down \u2014 don't rely on it for production AI-agent workflows.",
     "Google flagged thin single-prompt affiliate pages as low-value for indexing \u2014 audit AI-generated pillar/listicle pages for real depth.",
     "Google research ties AI-answer source trust to entity/tuple relationships, not just backlinks \u2014 map who credibly references your brand.",
     "OpenAI documented ChatGPT Search ranking factors (relevance, recency, intent) and Memory's effect \u2014 test visibility logged-out as a clean baseline.",
@@ -1363,5 +1363,5 @@
     "Google signaling a new site reputation abuse policy against paid 'AI visibility' placements \u2014 audit any sponsored mention/citation deals now.",
     "Gemini can now directly pause campaigns/change budgets in Google Ads \u2014 review account permission and confirmation settings before enabling agent control."
   ],
-  "standing_focus_updated": "2026-12-26"
+  "standing_focus_updated": "2026-12-27"
 }
