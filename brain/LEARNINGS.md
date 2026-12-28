@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- No active Google Search Status incident; keep rechecking GSC trends by category as December core update effects settle.
-- Search Console MCP server is unofficial and being taken down — don't rely on it for production AI-agent workflows.
-- Google flagged thin single-prompt affiliate pages as low-value for indexing — audit AI-generated pillar/listicle pages for real depth.
-- Google research ties AI-answer source trust to entity/tuple relationships, not just backlinks — map who credibly references your brand.
-- OpenAI documented ChatGPT Search ranking factors (relevance, recency, intent) and Memory's effect — test visibility logged-out as a clean baseline.
-- Google reportedly acknowledged AI search reduces click-throughs internally — track citation/brand-lift value alongside raw referral traffic.
+- No active Google Search Status incident; 2026 saw 10 confirmed updates (up from 4 in 2025) — keep checking rankings by category.
+- Google pushing tools/utilities as a defense against the affiliate-content-problem — add real interactive tools to listicle/comparison pages.
+- Image traffic losses can signal broader site-quality problems, not just image SEO issues — audit holistically if image traffic drops and stalls.
+- AI Overviews/AI Mode now have autocomplete in the follow-up search box (rolled out since Dec 25) — watch how refined queries shift content needs.
+- Google's new topic-discovery algorithm classifies shopping queries for AI search — align product/category pages to clearer topic signals.
+- LLM training data depends partly on whether PR/placement sites block AI crawlers via robots.txt — vet outlets before AI-visibility PR spend.
+- AEO citations favor brands that transparently show competitor mentions, pricing, and clear product explanations — audit copy for this.
 - Google signaling a new site reputation abuse policy against paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
-- Gemini can now directly pause campaigns/change budgets in Google Ads — review account permission and confirmation settings before enabling agent control.
 
 ## Archive
 
