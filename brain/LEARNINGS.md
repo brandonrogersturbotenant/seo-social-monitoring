@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- No active Google Search Status incident; 2026 saw 10 confirmed updates (up from 4 in 2025) — keep checking rankings by category.
-- Google pushing tools/utilities as a defense against the affiliate-content-problem — add real interactive tools to listicle/comparison pages.
-- Image traffic losses can signal broader site-quality problems, not just image SEO issues — audit holistically if image traffic drops and stalls.
-- AI Overviews/AI Mode now have autocomplete in the follow-up search box (rolled out since Dec 25) — watch how refined queries shift content needs.
-- Google's new topic-discovery algorithm classifies shopping queries for AI search — align product/category pages to clearer topic signals.
-- LLM training data depends partly on whether PR/placement sites block AI crawlers via robots.txt — vet outlets before AI-visibility PR spend.
+- No active Google Search Status incident; 2026 closed with 10 confirmed core/spam updates — LinkedIn company pages are a visible casualty, check category rankings.
+- Google issuing more manual actions (major spam, scaled content, thin content, unnatural links) — self-audit any AI-assisted or templated content folders now.
+- Don't host critical content/sitemaps on Github domains — Google treats them cautiously and may skip sitemap files entirely.
+- AI visibility/citation counts are being called out as a vanity metric — build attribution from AI mentions to actual calls/leads/revenue, not just mention volume.
+- Audit how AI tools describe your pricing (4-prompt framework) — wrong rates or "expensive" labels from AI answers can quietly kill conversions.
+- AI-built ("vibe-coded") pages often ship without basic SEO — apply a pre-publish checklist (metadata, crawlability, structure) before launch.
+- Google's new site reputation abuse policy targets paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
 - AEO citations favor brands that transparently show competitor mentions, pricing, and clear product explanations — audit copy for this.
-- Google signaling a new site reputation abuse policy against paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
 
 ## Archive
 
