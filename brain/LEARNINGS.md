@@ -4,14 +4,14 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 
 ## Standing focus
 
-- No active Google Search Status incident; 2026 closed with 10 confirmed core/spam updates — LinkedIn company pages are a visible casualty, check category rankings.
-- Google issuing more manual actions (major spam, scaled content, thin content, unnatural links) — self-audit any AI-assisted or templated content folders now.
-- Don't host critical content/sitemaps on Github domains — Google treats them cautiously and may skip sitemap files entirely.
-- AI visibility/citation counts are being called out as a vanity metric — build attribution from AI mentions to actual calls/leads/revenue, not just mention volume.
-- Audit how AI tools describe your pricing (4-prompt framework) — wrong rates or "expensive" labels from AI answers can quietly kill conversions.
-- AI-built ("vibe-coded") pages often ship without basic SEO — apply a pre-publish checklist (metadata, crawlability, structure) before launch.
-- Google's new site reputation abuse policy targets paid 'AI visibility' placements — audit any sponsored mention/citation deals now.
-- AEO citations favor brands that transparently show competitor mentions, pricing, and clear product explanations — audit copy for this.
+- No active Google Search Status incident; 2026 closed with 10 confirmed core/spam updates — check category rankings for lingering shifts.
+- Google Ads pausing restricted-content accounts without certification starting January 2027 — verify all ad accounts are certified now.
+- Google clarified two factors that help rank for competitive keywords — audit top pages against this guidance.
+- Site moves can be reverted after a year without policy violation, but expect ranking risk — weigh carefully before reversing any domain migration.
+- Gemini can connect directly to Google Ads for AI-assisted account analysis — test for faster reporting/audits.
+- ChatGPT Business Hub names can only change once every 60 days and must resemble the original — lock in correct brand naming now.
+- AI visibility/citation counts are a vanity metric — tie AI mentions to actual calls/leads/revenue, not just mention volume.
+- Audit how AI tools describe your pricing (4-prompt framework) — wrong rates or "expensive" labels can quietly kill conversions.
 
 ## Archive
 
