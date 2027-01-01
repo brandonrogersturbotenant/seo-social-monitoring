@@ -797,6 +797,7 @@
     "https://www.searchenginejournal.com/sej-webinar-recap-c252a32e4209/592892/",
     "https://www.searchenginejournal.com/selling-on-chatgpt-how-brands-are-driving-revenue-through-ads-geo-webinar/589430/",
     "https://www.searchenginejournal.com/seo-ai-search-jobs-28-of-titles-now-say-aeo-geo-or-ai-search/602690/",
+    "https://www.searchenginejournal.com/seo-highlights-and-lowlights-2026/602276/",
     "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
     "https://www.searchenginejournal.com/serps-stop-being-the-default-between-2028-2030/592619/",
     "https://www.searchenginejournal.com/shopify-ai-agent-knowledge-base-admin/594551/",
@@ -1178,6 +1179,7 @@
     "https://www.seroundtable.com/google-image-traffic-drop-site-quality-42861.html",
     "https://www.seroundtable.com/google-images-save-button-overlay-42394.html",
     "https://www.seroundtable.com/google-images-suggested-by-al-42096.html",
+    "https://www.seroundtable.com/google-john-mueller-new-years-day-42883.html",
     "https://www.seroundtable.com/google-john-mueller-working-on-christmas-42855.html",
     "https://www.seroundtable.com/google-jpeg-xl-42352.html",
     "https://www.seroundtable.com/google-kwanzaa-search-42824.html",
@@ -1390,6 +1392,7 @@
     "https://www.seroundtable.com/universal-cart-google-search-42312.html",
     "https://www.seroundtable.com/unverified-contact-information-google-posts-42159.html",
     "https://www.seroundtable.com/utm-parameters-missing-chatgpt-42299.html",
+    "https://www.seroundtable.com/video-01-01-2027-42882.html",
     "https://www.seroundtable.com/video-09-11-2026-42061.html",
     "https://www.seroundtable.com/video-09-16-2026-42313.html",
     "https://www.seroundtable.com/video-09-18-2026-42112.html",
@@ -1420,13 +1423,13 @@
   ],
   "standing_focus": [
     "No active Google Search Status incident; 2026 closed with 10 confirmed core/spam updates \u2014 check category rankings for lingering shifts.",
-    "Mueller advised careful, batched removal of mass AI-generated content with proper redirects \u2014 apply if cleaning up any AI page bloat.",
+    "Mueller flagged tools to get ahead of affiliate-content problems and reiterated careful, batched AI content removal with redirects.",
+    "Mueller remains active answering SEOs on holidays \u2014 good window to get unofficial guidance on open indexing/ranking questions.",
     "OpenAI now bans Instagram URLs (including redirects) as ChatGPT Ads destinations \u2014 audit any ChatGPT ad campaigns for compliance.",
     "Google Ads pausing restricted-content accounts without certification starting January 2027 \u2014 verify all ad accounts are certified now.",
-    "Review 2026's major Google Ads bidding/spend/match changes before finalizing 2027 campaign settings.",
-    "Google clarified two factors that help rank for competitive keywords \u2014 audit top pages against this guidance.",
+    "Review 2026's SEO highlights/lowlights (AI citations, rank-tracker oddities) and 2026 Ads bidding/spend changes before locking 2027 plans.",
     "AI visibility/citation counts are a vanity metric \u2014 tie AI mentions to actual calls/leads/revenue, not just mention volume.",
     "Audit how AI tools describe your pricing (4-prompt framework) \u2014 wrong rates or \"expensive\" labels can quietly kill conversions."
   ],
-  "standing_focus_updated": "2026-12-31"
+  "standing_focus_updated": "2027-01-01"
 }

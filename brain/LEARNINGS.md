@@ -5,11 +5,11 @@ Email shows only **Standing focus** (≤8 one-liners). Archive topics below are 
 ## Standing focus
 
 - No active Google Search Status incident; 2026 closed with 10 confirmed core/spam updates — check category rankings for lingering shifts.
-- Mueller advised careful, batched removal of mass AI-generated content with proper redirects — apply if cleaning up any AI page bloat.
+- Mueller flagged tools to get ahead of affiliate-content problems and reiterated careful, batched AI content removal with redirects.
+- Mueller remains active answering SEOs on holidays — good window to get unofficial guidance on open indexing/ranking questions.
 - OpenAI now bans Instagram URLs (including redirects) as ChatGPT Ads destinations — audit any ChatGPT ad campaigns for compliance.
 - Google Ads pausing restricted-content accounts without certification starting January 2027 — verify all ad accounts are certified now.
-- Review 2026's major Google Ads bidding/spend/match changes before finalizing 2027 campaign settings.
-- Google clarified two factors that help rank for competitive keywords — audit top pages against this guidance.
+- Review 2026's SEO highlights/lowlights (AI citations, rank-tracker oddities) and 2026 Ads bidding/spend changes before locking 2027 plans.
 - AI visibility/citation counts are a vanity metric — tie AI mentions to actual calls/leads/revenue, not just mention volume.
 - Audit how AI tools describe your pricing (4-prompt framework) — wrong rates or "expensive" labels can quietly kill conversions.
 
